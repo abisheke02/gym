@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import BulkUploadModal from './BulkUploadModal';
+import LeadsAnalytics from '../components/LeadsAnalytics';
 
 const Leads = () => {
   const [searchParams] = useSearchParams();
@@ -153,19 +154,8 @@ const Leads = () => {
         </div>
       </div>
 
-      {/* Pipeline */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {['new', 'contacted', 'visited', 'trial', 'joined', 'lost'].map(status => (
-          <div key={status} className="gym-card">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-gray-400 capitalize">{status}</span>
-            </div>
-            <p className="text-2xl font-bold text-white">
-              {leads.filter(l => l.status === status).length}
-            </p>
-          </div>
-        ))}
-      </div>
+      {/* Lead Analytics Dashboard */}
+      <LeadsAnalytics leads={leads} />
 
       {/* Leads List */}
       <div className="gym-card">
