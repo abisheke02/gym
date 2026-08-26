@@ -10,14 +10,14 @@ import {
 } from 'lucide-react';
 
 const STATS = (summary) => [
-  { label: "Today's Revenue", value: `₹${(summary?.todayRevenue  || 0).toLocaleString()}`, icon: TrendingUp, accent: '#10b981', bg: '#ecfdf5', link: '/finance'         },
-  { label: 'Weekly Revenue',  value: `₹${(summary?.weekRevenue   || 0).toLocaleString()}`, icon: Activity,   accent: '#3b82f6', bg: '#eff6ff', link: '/reports'         },
-  { label: 'MTD Revenue',     value: `₹${(summary?.monthRevenue  || 0).toLocaleString()}`, icon: DollarSign, accent: '#8b5cf6', bg: '#f5f3ff', link: '/reports'         },
-  { label: "Today's Net",     value: `₹${(summary?.todayNet      || 0).toLocaleString()}`, icon: Wallet,     accent: '#f59e0b', bg: '#fffbeb', link: '/finance'         },
-  { label: 'New Leads Today', value:   summary?.todayLeads   || 0,                          icon: UserPlus,   accent: '#ec4899', bg: '#fdf2f8', link: '/leads'           },
-  { label: 'Weekly Leads',    value:   summary?.weekLeads    || 0,                          icon: Zap,        accent: '#f97316', bg: '#fff7ed', link: '/leads'           },
-  { label: 'Active Members',  value:   summary?.activeMembers || 0,                         icon: Users,      accent: '#005c5b', bg: '#f0fdf9', link: '/members'         },
-  { label: 'Follow-ups Due',  value:   summary?.followUpsDue  || 0,                         icon: Clock,      accent: '#ef4444', bg: '#fef2f2', link: '/manage-enquiry'  },
+  { label: "Today's Revenue", value: `₹${(summary?.todayRevenue  || 0).toLocaleString()}`, icon: TrendingUp, kpi: 'kpi-1', link: '/finance'         },
+  { label: 'Weekly Revenue',  value: `₹${(summary?.weekRevenue   || 0).toLocaleString()}`, icon: Activity,   kpi: 'kpi-5', link: '/reports'         },
+  { label: 'MTD Revenue',     value: `₹${(summary?.monthRevenue  || 0).toLocaleString()}`, icon: DollarSign, kpi: 'kpi-2', link: '/reports'         },
+  { label: "Today's Net",     value: `₹${(summary?.todayNet      || 0).toLocaleString()}`, icon: Wallet,     kpi: 'kpi-4', link: '/finance'         },
+  { label: 'New Leads Today', value:   summary?.todayLeads   || 0,                          icon: UserPlus,   kpi: 'kpi-6', link: '/leads'           },
+  { label: 'Weekly Leads',    value:   summary?.weekLeads    || 0,                          icon: Zap,        kpi: 'kpi-4', link: '/leads'           },
+  { label: 'Active Members',  value:   summary?.activeMembers || 0,                         icon: Users,      kpi: 'kpi-3', link: '/members'         },
+  { label: 'Follow-ups Due',  value:   summary?.followUpsDue  || 0,                         icon: Clock,      kpi: 'kpi-2', link: '/manage-enquiry'  },
 ];
 
 const Dashboard = () => {
@@ -62,7 +62,7 @@ const Dashboard = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full min-h-[60vh]">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#005c5b]" />
+        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#2563eb]" />
       </div>
     );
   }
@@ -84,20 +84,20 @@ const Dashboard = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={fetchDashboardData}
-            className="p-2 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-gray-400 hover:text-[#005c5b]"
+            className="p-2 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-gray-400 hover:text-[#2563eb]"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
-          <div className="flex items-center gap-2 bg-[#005c5b]/5 border border-[#005c5b]/20 px-3 py-2 rounded-xl">
-            <MapPin className="w-3.5 h-3.5 text-[#005c5b]" />
-            <span className="text-[11px] font-black text-[#005c5b] uppercase tracking-widest">
+          <div className="flex items-center gap-2 bg-[#2563eb]/5 border border-[#2563eb]/20 px-3 py-2 rounded-xl">
+            <MapPin className="w-3.5 h-3.5 text-[#2563eb]" />
+            <span className="text-[11px] font-black text-[#2563eb] uppercase tracking-widest">
               {summary?.branchName || 'My Gym'}
             </span>
           </div>
         </div>
       </div>
 
-      {/* ── 8 Stat Cards ── */}
+      {/* ── 8 KPI Gradient Tiles ── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {stats.map((s, i) => {
           const Icon = s.icon;
@@ -105,18 +105,17 @@ const Dashboard = () => {
             <div
               key={i}
               onClick={() => navigate(s.link)}
-              className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all group"
-              style={{ borderTop: `3px solid ${s.accent}` }}
+              className={`kpi-tile ${s.kpi} cursor-pointer hover:-translate-y-0.5 hover:shadow-lg transition-all group`}
             >
-              <div className="p-4">
+              <div className="relative p-4">
                 <div className="flex items-center justify-between mb-3">
-                  <div className="p-2 rounded-xl" style={{ background: s.bg }}>
-                    <Icon className="w-4 h-4" style={{ color: s.accent }} />
+                  <div className="p-2 rounded-xl bg-white/15">
+                    <Icon className="w-4 h-4 text-white" />
                   </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-gray-500 group-hover:translate-x-0.5 transition-all" />
+                  <ChevronRight className="w-3.5 h-3.5 text-white/50 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
                 </div>
-                <p className="text-xl font-black" style={{ color: s.accent }}>{s.value}</p>
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1">{s.label}</p>
+                <p className="text-xl font-black text-white">{s.value}</p>
+                <p className="text-[10px] font-black text-white/75 uppercase tracking-widest mt-1">{s.label}</p>
               </div>
             </div>
           );
@@ -127,12 +126,12 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         {/* Plan Distribution */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
-             style={{ borderTop: '3px solid #005c5b' }}>
+        <div className="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
+             style={{ borderTop: '3px solid #2563eb' }}>
           <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-700">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-lg bg-[#005c5b]/10">
-                <ClipboardList className="w-3.5 h-3.5 text-[#005c5b]" />
+              <div className="p-1.5 rounded-lg bg-[#2563eb]/10">
+                <ClipboardList className="w-3.5 h-3.5 text-[#2563eb]" />
               </div>
               <h3 className="text-xs font-black text-gray-700 dark:text-gray-300 uppercase tracking-widest">Plan Distribution</h3>
             </div>
@@ -154,10 +153,10 @@ const Dashboard = () => {
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-bold text-gray-700 dark:text-gray-300 truncate">{plan}</p>
                     <div className="mt-1.5 h-1.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                      <div className="h-full bg-[#005c5b] rounded-full transition-all" style={{ width: `${pct}%` }} />
+                      <div className="h-full bg-[#2563eb] rounded-full transition-all" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
-                  <span className="text-sm font-black text-[#005c5b] dark:text-[#01a2a1] shrink-0">{count}</span>
+                  <span className="text-sm font-black text-[#2563eb] dark:text-[#fbbf24] shrink-0">{count}</span>
                 </div>
               );
             })}
@@ -165,8 +164,8 @@ const Dashboard = () => {
         </div>
 
         {/* Member Stats */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
-             style={{ borderTop: '3px solid #8b5cf6' }}>
+        <div className="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
+             style={{ borderTop: '3px solid #7c3aed' }}>
           <div className="flex items-center gap-2 px-5 py-4 border-b border-gray-100 dark:border-gray-700">
             <div className="p-1.5 rounded-lg bg-violet-50 dark:bg-violet-900/20">
               <Users className="w-3.5 h-3.5 text-violet-500" />
@@ -210,7 +209,7 @@ const Dashboard = () => {
               <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">By Status</p>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { label: 'Active',     value: summary?.activeMembers || 0, color: '#10b981', bg: '#ecfdf5', border: '#a7f3d0' },
+                  { label: 'Active',     value: summary?.activeMembers || 0, color: '#16a34a', bg: '#ecfdf5', border: '#a7f3d0' },
                   { label: 'Expiring',   value: expiringMembers.length || 0, color: '#f59e0b', bg: '#fffbeb', border: '#fde68a' },
                   { label: 'Follow-ups', value: summary?.followUpsDue  || 0, color: '#ef4444', bg: '#fef2f2', border: '#fecaca' },
                   { label: 'SLA Breach', value: summary?.slaBreached   || 0, color: '#dc2626', bg: '#fff1f2', border: '#fecdd3' },
@@ -228,7 +227,7 @@ const Dashboard = () => {
         </div>
 
         {/* Expiring Soon */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
+        <div className="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
              style={{ borderTop: '3px solid #f59e0b' }}>
           <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-700">
             <div className="flex items-center gap-2">
@@ -247,7 +246,7 @@ const Dashboard = () => {
           <div className="flex-1 overflow-y-auto divide-y divide-gray-50 dark:divide-gray-700/50">
             {expiringMembers.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-14 text-center">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 flex items-center justify-center mb-3">
+                <div className="w-14 h-14 rounded-md bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 flex items-center justify-center mb-3">
                   <CheckCircle className="w-7 h-7 text-emerald-500" />
                 </div>
                 <p className="text-sm font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest">All Clear!</p>
@@ -262,7 +261,7 @@ const Dashboard = () => {
                   onClick={() => navigate(`/members/${m.id}`)}
                   className="flex items-center gap-3 px-5 py-3.5 hover:bg-amber-50/50 dark:hover:bg-amber-900/10 cursor-pointer group transition-colors"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#005c5b]/10 border border-[#005c5b]/20 flex items-center justify-center text-[#005c5b] font-black text-sm shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#2563eb]/10 border border-[#2563eb]/20 flex items-center justify-center text-[#2563eb] font-black text-sm shrink-0">
                     {m.name?.charAt(0)?.toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -289,7 +288,7 @@ const Dashboard = () => {
             <div className="px-5 py-3 border-t border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/30">
               <button
                 onClick={() => navigate('/members')}
-                className="w-full text-[10px] font-black uppercase tracking-widest text-[#005c5b] hover:text-[#004746] transition-colors"
+                className="w-full text-[10px] font-black uppercase tracking-widest text-[#2563eb] hover:text-[#1d4ed8] transition-colors"
               >
                 View All Members →
               </button>
@@ -301,7 +300,7 @@ const Dashboard = () => {
       {/* Quick Check-in FAB */}
       <button
         onClick={() => navigate('/attendance')}
-        className="fixed bottom-6 right-6 flex items-center gap-2 px-5 py-3 bg-[#005c5b] hover:bg-[#004746] text-white rounded-2xl shadow-xl shadow-[#005c5b]/30 transition-all hover:scale-105 active:scale-95 z-[60] font-black text-xs uppercase tracking-widest border border-[#004746]"
+        className="fixed bottom-6 right-6 flex items-center gap-2 px-5 py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-md shadow-xl shadow-[#2563eb]/30 transition-all hover:scale-105 active:scale-95 z-[60] font-black text-xs uppercase tracking-widest border border-[#1d4ed8]"
       >
         <ClipboardList className="w-4 h-4" />
         Quick Check-in

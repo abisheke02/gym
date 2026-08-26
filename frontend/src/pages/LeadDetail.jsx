@@ -385,7 +385,7 @@ const LeadDetail = () => {
                   </select>
                 </div>
 
-                <div className="bg-[#005c5b]/10 p-4 rounded-2xl border border-[#005c5b]/20 mt-2">
+                <div className="bg-[#2563eb]/10 p-4 rounded-2xl border border-[#2563eb]/20 mt-2">
                    <h4 className="text-[10px] font-black text-emerald-500 mb-3 uppercase tracking-widest flex items-center gap-2"><DollarSign className="w-4 h-4" /> Initial Payment</h4>
                    <div className="grid grid-cols-2 gap-4">
                       <div>

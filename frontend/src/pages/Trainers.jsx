@@ -124,7 +124,7 @@ const Trainers = () => {
         </div>
         <button 
           onClick={() => { resetForm(); setEditingTrainer(null); setShowModal(true); }}
-          className="flex items-center justify-center gap-3 px-6 py-4 bg-[#005c5b] text-white rounded-2xl font-black uppercase tracking-widest text-[12px] hover:bg-[#004d41] transition-all shadow-xl shadow-[#005c5b]/20 group"
+          className="flex items-center justify-center gap-3 px-6 py-4 bg-[#2563eb] text-white rounded-2xl font-black uppercase tracking-widest text-[12px] hover:bg-[#004d41] transition-all shadow-xl shadow-[#2563eb]/20 group"
         >
           <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform" />
           Add New Trainer
@@ -140,13 +140,13 @@ const Trainers = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {trainers.map((trainer) => (
-            <div key={trainer.id} className="bg-white dark:bg-gray-800 rounded-3xl p-6 shadow-xl border border-gray-100 dark:border-gray-700 hover:border-[#005c5b]/30 transition-all group relative overflow-hidden">
+            <div key={trainer.id} className="bg-white dark:bg-gray-800 rounded-3xl p-6 shadow-xl border border-gray-100 dark:border-gray-700 hover:border-[#2563eb]/30 transition-all group relative overflow-hidden">
                {/* Accent decoration */}
-               <div className="absolute top-0 right-0 w-24 h-24 bg-[#005c5b]/5 -mr-8 -mt-8 rounded-full group-hover:bg-[#005c5b]/10 transition-colors" />
+               <div className="absolute top-0 right-0 w-24 h-24 bg-[#2563eb]/5 -mr-8 -mt-8 rounded-full group-hover:bg-[#2563eb]/10 transition-colors" />
                
                <div className="flex items-start justify-between mb-6 relative">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-gray-100 dark:bg-gray-700/50 rounded-2xl flex items-center justify-center text-[#005c5b]">
+                    <div className="w-14 h-14 bg-gray-100 dark:bg-gray-700/50 rounded-2xl flex items-center justify-center text-[#2563eb]">
                       <Users className="w-7 h-7" />
                     </div>
                     <div>
@@ -159,7 +159,7 @@ const Trainers = () => {
                     </div>
                   </div>
                   <div className="flex gap-1">
-                    <button onClick={() => handleEdit(trainer)} className="p-2 text-gray-400 hover:text-[#005c5b] transition-colors rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <button onClick={() => handleEdit(trainer)} className="p-2 text-gray-400 hover:text-[#2563eb] transition-colors rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
                       <Edit2 className="w-4 h-4" />
                     </button>
                     <button onClick={() => handleDelete(trainer.id)} className="p-2 text-gray-400 hover:text-red-500 transition-colors rounded-lg hover:bg-red-50 dark:hover:bg-red-900/10">
@@ -210,7 +210,7 @@ const Trainers = () => {
                  <h2 className="text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight leading-none mb-1">
                    {editingTrainer ? 'Edit Trainer' : 'Add Trainer'}
                  </h2>
-                 <p className="text-[10px] font-black text-[#005c5b] uppercase tracking-widest">Staff Information</p>
+                 <p className="text-[10px] font-black text-[#2563eb] uppercase tracking-widest">Staff Information</p>
                </div>
                <button onClick={() => setShowModal(false)} className="p-3 bg-white dark:bg-gray-800 text-gray-400 hover:text-gray-500 rounded-2xl transition-all shadow-sm">
                  <X className="w-5 h-5" />
@@ -226,7 +226,7 @@ const Trainers = () => {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      className="w-full px-5 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-4 focus:ring-[#005c5b]/10 focus:border-[#005c5b] dark:text-white outline-none transition-all font-bold"
+                      className="w-full px-5 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-4 focus:ring-[#2563eb]/10 focus:border-[#2563eb] dark:text-white outline-none transition-all font-bold"
                       placeholder="e.g. John Doe"
                     />
                  </div>
@@ -238,7 +238,7 @@ const Trainers = () => {
                         type="tel"
                         value={formData.phone}
                         onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                        className="w-full px-5 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-4 focus:ring-[#005c5b]/10 focus:border-[#005c5b] dark:text-white outline-none transition-all font-bold"
+                        className="w-full px-5 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-4 focus:ring-[#2563eb]/10 focus:border-[#2563eb] dark:text-white outline-none transition-all font-bold"
                         placeholder="Number"
                       />
                     </div>
@@ -248,7 +248,7 @@ const Trainers = () => {
                         type="number"
                         value={formData.salary}
                         onChange={(e) => setFormData({...formData, salary: e.target.value})}
-                        className="w-full px-5 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-4 focus:ring-[#005c5b]/10 focus:border-[#005c5b] dark:text-white outline-none transition-all font-bold"
+                        className="w-full px-5 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-4 focus:ring-[#2563eb]/10 focus:border-[#2563eb] dark:text-white outline-none transition-all font-bold"
                         placeholder="Amount"
                       />
                     </div>
@@ -260,7 +260,7 @@ const Trainers = () => {
                       type="text"
                       value={formData.specialization}
                       onChange={(e) => setFormData({...formData, specialization: e.target.value})}
-                      className="w-full px-5 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-4 focus:ring-[#005c5b]/10 focus:border-[#005c5b] dark:text-white outline-none transition-all font-bold"
+                      className="w-full px-5 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-4 focus:ring-[#2563eb]/10 focus:border-[#2563eb] dark:text-white outline-none transition-all font-bold"
                       placeholder="e.g. Bodybuilding, Yoga"
                     />
                  </div>
@@ -271,7 +271,7 @@ const Trainers = () => {
                       <select
                         value={formData.branch_id}
                         onChange={(e) => setFormData({...formData, branch_id: e.target.value})}
-                        className="w-full px-5 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-4 focus:ring-[#005c5b]/10 focus:border-[#005c5b] dark:text-white outline-none transition-all font-extrabold appearance-none"
+                        className="w-full px-5 py-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-4 focus:ring-[#2563eb]/10 focus:border-[#2563eb] dark:text-white outline-none transition-all font-extrabold appearance-none"
                       >
                         <option value="">Select Branch</option>
                         {branches.map(b => (
@@ -285,7 +285,7 @@ const Trainers = () => {
                <div className="pt-4">
                  <button 
                    type="submit"
-                   className="w-full py-5 bg-[#005c5b] text-white rounded-3xl font-black uppercase tracking-[0.2em] text-[13px] hover:bg-[#004d41] transition-all shadow-xl shadow-[#005c5b]/30 flex items-center justify-center gap-3"
+                   className="w-full py-5 bg-[#2563eb] text-white rounded-3xl font-black uppercase tracking-[0.2em] text-[13px] hover:bg-[#004d41] transition-all shadow-xl shadow-[#2563eb]/30 flex items-center justify-center gap-3"
                  >
                    {editingTrainer ? 'Save Changes' : 'Confirm Registration'}
                  </button>

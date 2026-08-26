@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import BulkUploadModal from './BulkUploadModal';
+import LeadsAnalytics from '../components/LeadsAnalytics';
 
 const Leads = () => {
   const [searchParams] = useSearchParams();
@@ -153,19 +154,8 @@ const Leads = () => {
         </div>
       </div>
 
-      {/* Pipeline */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {['new', 'contacted', 'visited', 'trial', 'joined', 'lost'].map(status => (
-          <div key={status} className="gym-card">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-gray-400 capitalize">{status}</span>
-            </div>
-            <p className="text-2xl font-bold text-white">
-              {leads.filter(l => l.status === status).length}
-            </p>
-          </div>
-        ))}
-      </div>
+      {/* Lead Analytics Dashboard */}
+      <LeadsAnalytics leads={leads} />
 
       {/* Leads List */}
       <div className="gym-card">
@@ -180,29 +170,29 @@ const Leads = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead>
-                <tr className="border-b border-gray-700">
-                  <th className="text-left py-3 px-4 text-gray-400 font-medium">Lead</th>
-                  <th className="text-left py-3 px-4 text-gray-400 font-medium">Contact</th>
-                  <th className="text-left py-3 px-4 text-gray-400 font-medium">Status</th>
-                  <th className="text-left py-3 px-4 text-gray-400 font-medium">Assigned To</th>
-                  <th className="text-left py-3 px-4 text-gray-400 font-medium">Source</th>
-                  <th className="text-left py-3 px-4 text-gray-400 font-medium">Created</th>
-                  <th className="text-left py-3 px-4 text-gray-400 font-medium">Actions</th>
+              <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700">
+                <tr>
+                  <th className="text-left py-[0.7rem] px-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Lead</th>
+                  <th className="text-left py-[0.7rem] px-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Contact</th>
+                  <th className="text-left py-[0.7rem] px-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Status</th>
+                  <th className="text-left py-[0.7rem] px-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Assigned To</th>
+                  <th className="text-left py-[0.7rem] px-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Source</th>
+                  <th className="text-left py-[0.7rem] px-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Created</th>
+                  <th className="text-left py-[0.7rem] px-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                 {filteredLeads.map(lead => (
-                  <tr key={lead.id} className="border-b border-gray-800 hover:bg-gray-800/50">
-                    <td className="py-3 px-4">
+                  <tr key={lead.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                    <td className="py-[0.7rem] px-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-gym-accent/20 flex items-center justify-center text-gym-accent font-bold">
+                        <div className="w-10 h-10 rounded-full bg-gym-accent/15 flex items-center justify-center text-gym-accent font-bold">
                           {lead.name.charAt(0)}
                         </div>
                         <div>
-                          <p className="text-white font-medium">{lead.name}</p>
+                          <p className="text-gray-900 dark:text-white font-medium">{lead.name}</p>
                           {lead.sla_breached && (
-                            <div className="flex items-center gap-1 text-red-400 text-xs">
+                            <div className="flex items-center gap-1 text-red-500 dark:text-red-400 text-xs">
                               <AlertTriangle className="w-3 h-3" />
                               SLA Breached
                             </div>
@@ -210,35 +200,35 @@ const Leads = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-[0.7rem] px-4">
                       <div className="space-y-1">
-                        <div className="flex items-center gap-2 text-gray-300 text-sm">
-                          <Phone className="w-4 h-4 text-gray-500" />
+                        <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300 text-sm">
+                          <Phone className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                           {lead.phone}
                         </div>
                         {lead.email && (
-                          <div className="flex items-center gap-2 text-gray-500 text-xs">
+                          <div className="flex items-center gap-2 text-gray-400 dark:text-gray-500 text-xs">
                             <Mail className="w-3 h-3" />
                             {lead.email}
                           </div>
                         )}
                       </div>
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-[0.7rem] px-4">
                       <span className={`status-badge ${getStatusBadge(lead.status)} capitalize`}>
                         {lead.status}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-gray-300 text-sm">
+                    <td className="py-[0.7rem] px-4 text-gray-600 dark:text-gray-300 text-sm">
                       {lead.assigned_to_name || 'Unassigned'}
                     </td>
-                    <td className="py-3 px-4 text-gray-300 text-sm">
+                    <td className="py-[0.7rem] px-4 text-gray-600 dark:text-gray-300 text-sm">
                       {lead.source_name || '-'}
                     </td>
-                    <td className="py-3 px-4 text-gray-400 text-sm">
+                    <td className="py-[0.7rem] px-4 text-gray-400 text-sm">
                       {new Date(lead.created_at).toLocaleDateString('en-IN')}
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-[0.7rem] px-4">
                       <Link
                         to={`/leads/${lead.id}`}
                         className="text-gym-accent hover:text-gym-accent/80 flex items-center gap-1"

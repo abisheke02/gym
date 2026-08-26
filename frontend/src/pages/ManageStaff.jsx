@@ -168,7 +168,7 @@ const ManageStaff = () => {
         </div>
         <button
           onClick={openCreate}
-          className="flex items-center gap-2 px-5 py-2.5 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-[#005c5b]/20 transition-all"
+          className="flex items-center gap-2 px-5 py-2.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-[#2563eb]/20 transition-all"
         >
           <Plus className="w-4 h-4" />
           Add Staff
@@ -193,7 +193,7 @@ const ManageStaff = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, email or branch..."
-            className="w-full pl-11 pr-4 py-3 bg-white dark:bg-gray-800 rounded-2xl text-sm font-bold outline-none border-2 border-transparent focus:border-[#005c5b] dark:text-white shadow-sm"
+            className="w-full pl-11 pr-4 py-3 bg-white dark:bg-gray-800 rounded-2xl text-sm font-bold outline-none border-2 border-transparent focus:border-[#2563eb] dark:text-white shadow-sm"
           />
         </div>
         {inactiveCount > 0 && (
@@ -223,7 +223,7 @@ const ManageStaff = () => {
       {/* Staff List grouped by branch */}
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#005c5b]" />
+          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#2563eb]" />
         </div>
       ) : filtered.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-3xl p-12 text-center shadow-sm">
@@ -235,7 +235,7 @@ const ManageStaff = () => {
         Object.entries(grouped).map(([branchName, members]) => (
           <div key={branchName} className="bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700">
             <div className="flex items-center gap-2 px-5 py-3 bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100 dark:border-gray-700">
-              <Building2 className="w-4 h-4 text-[#005c5b]" />
+              <Building2 className="w-4 h-4 text-[#2563eb]" />
               <span className="text-xs font-black uppercase tracking-widest text-gray-600 dark:text-gray-300">
                 {branchName}
               </span>
@@ -244,7 +244,7 @@ const ManageStaff = () => {
             <div className="divide-y divide-gray-100 dark:divide-gray-700">
               {members.map(s => (
                 <div key={s.id} className="flex items-center gap-4 px-5 py-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#005c5b]/10 flex items-center justify-center text-[#005c5b] font-black text-sm shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#2563eb]/10 flex items-center justify-center text-[#2563eb] font-black text-sm shrink-0">
                     {s.full_name?.charAt(0)}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -321,7 +321,7 @@ const ManageStaff = () => {
                     onChange={(e) => setForm({ ...form, full_name: e.target.value })}
                     required
                     placeholder="e.g. Priya Sharma"
-                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                   />
                 </div>
                 <div className="col-span-2">
@@ -333,7 +333,7 @@ const ManageStaff = () => {
                     required
                     disabled={!!editingStaff}
                     placeholder="staff@yourgym.com"
-                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white disabled:opacity-50"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white disabled:opacity-50"
                   />
                 </div>
                 {!editingStaff && (
@@ -347,7 +347,7 @@ const ManageStaff = () => {
                         required
                         minLength={6}
                         placeholder="Min. 6 characters"
-                        className="w-full px-4 py-3 pr-10 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                        className="w-full px-4 py-3 pr-10 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                       />
                       <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
                         {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -361,7 +361,7 @@ const ManageStaff = () => {
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="10-digit number"
-                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                   />
                 </div>
                 <div>
@@ -370,7 +370,7 @@ const ManageStaff = () => {
                     value={form.role}
                     onChange={(e) => setForm({ ...form, role: e.target.value })}
                     required
-                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                   >
                     {ROLES.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
                   </select>
@@ -380,7 +380,7 @@ const ManageStaff = () => {
                   <select
                     value={form.branch_id}
                     onChange={(e) => setForm({ ...form, branch_id: e.target.value })}
-                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                   >
                     <option value="">No specific branch</option>
                     {branches.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
@@ -395,7 +395,7 @@ const ManageStaff = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 py-3 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-60"
+                  className="flex-1 py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-60"
                 >
                   {saving ? 'Saving...' : editingStaff ? 'Update' : 'Create Account'}
                 </button>
@@ -429,7 +429,7 @@ const ManageStaff = () => {
                     required
                     minLength={6}
                     placeholder="Min. 6 characters"
-                    className="w-full px-4 py-3 pr-10 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                    className="w-full px-4 py-3 pr-10 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                   />
                   <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
                     {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -440,7 +440,7 @@ const ManageStaff = () => {
                 <button type="button" onClick={() => setPwModal(null)} className="flex-1 py-3 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-xl font-black text-xs uppercase tracking-widest">
                   Cancel
                 </button>
-                <button type="submit" disabled={saving} className="flex-1 py-3 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-60">
+                <button type="submit" disabled={saving} className="flex-1 py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-60">
                   {saving ? 'Resetting...' : 'Reset Password'}
                 </button>
               </div>

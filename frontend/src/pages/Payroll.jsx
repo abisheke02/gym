@@ -92,7 +92,7 @@ const Payroll = () => {
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-5 py-2.5 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg"
+          className="flex items-center gap-2 px-5 py-2.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg"
         >
           <Plus className="w-4 h-4" /> Pay Salary
         </button>
@@ -101,7 +101,7 @@ const Payroll = () => {
       {/* Month filter + stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 flex items-center gap-4">
-          <div className="p-3 bg-[#005c5b]/10 rounded-xl"><DollarSign className="w-6 h-6 text-[#005c5b]" /></div>
+          <div className="p-3 bg-[#2563eb]/10 rounded-xl"><DollarSign className="w-6 h-6 text-[#2563eb]" /></div>
           <div>
             <p className="text-xs font-black text-gray-400 uppercase tracking-widest">This Month Total</p>
             <p className="text-2xl font-black text-gray-900 dark:text-white">₹{totalThisMonth.toLocaleString()}</p>
@@ -120,7 +120,7 @@ const Payroll = () => {
             <select
               value={filterMonth}
               onChange={(e) => setFilterMonth(e.target.value)}
-              className="w-full px-3 py-2 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white appearance-none"
+              className="w-full px-3 py-2 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white appearance-none"
             >
               {MONTHS.map(m => <option key={m} value={m}>{m}</option>)}
             </select>
@@ -136,7 +136,7 @@ const Payroll = () => {
         </div>
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#005c5b]" />
+            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#2563eb]" />
           </div>
         ) : staffList.length === 0 ? (
           <div className="text-center py-10 text-gray-400 text-sm font-bold">No staff accounts found</div>
@@ -146,7 +146,7 @@ const Payroll = () => {
               const paid = parseFloat(s.paid_this_month) > 0;
               return (
                 <div key={s.id} className="flex items-center gap-4 px-5 py-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#005c5b]/10 flex items-center justify-center text-[#005c5b] font-black text-sm shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#2563eb]/10 flex items-center justify-center text-[#2563eb] font-black text-sm shrink-0">
                     {s.full_name?.charAt(0)}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -167,7 +167,7 @@ const Payroll = () => {
                   )}
                   <button
                     onClick={() => { setForm(f => ({ ...f, user_id: s.id, salary_month: filterMonth })); setShowModal(true); }}
-                    className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-[#005c5b] hover:text-white text-gray-500 transition-all"
+                    className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-[#2563eb] hover:text-white text-gray-500 transition-all"
                     title="Record salary"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -225,7 +225,7 @@ const Payroll = () => {
                   value={form.user_id}
                   onChange={(e) => setForm({ ...form, user_id: e.target.value })}
                   required
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                 >
                   <option value="">Select staff member</option>
                   {staffList.map(s => <option key={s.id} value={s.id}>{s.full_name} ({s.role})</option>)}
@@ -238,7 +238,7 @@ const Payroll = () => {
                     type="number" min="1" value={form.amount}
                     onChange={(e) => setForm({ ...form, amount: e.target.value })}
                     required placeholder="e.g. 15000"
-                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                   />
                 </div>
                 <div>
@@ -246,7 +246,7 @@ const Payroll = () => {
                   <select
                     value={form.salary_month}
                     onChange={(e) => setForm({ ...form, salary_month: e.target.value })}
-                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                   >
                     {MONTHS.map(m => <option key={m} value={m}>{m}</option>)}
                   </select>
@@ -258,7 +258,7 @@ const Payroll = () => {
                   <input
                     type="date" value={form.payment_date}
                     onChange={(e) => setForm({ ...form, payment_date: e.target.value })}
-                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                   />
                 </div>
                 <div>
@@ -266,7 +266,7 @@ const Payroll = () => {
                   <select
                     value={form.payment_mode}
                     onChange={(e) => setForm({ ...form, payment_mode: e.target.value })}
-                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                   >
                     {PAY_MODES.map(m => <option key={m} value={m}>{m.replace('_', ' ').toUpperCase()}</option>)}
                   </select>
@@ -278,12 +278,12 @@ const Payroll = () => {
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
                   placeholder="Optional note"
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                 />
               </div>
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-3 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-xl font-black text-xs uppercase tracking-widest">Cancel</button>
-                <button type="submit" disabled={saving} className="flex-1 py-3 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-60">
+                <button type="submit" disabled={saving} className="flex-1 py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-60">
                   {saving ? 'Saving...' : 'Record Payment'}
                 </button>
               </div>

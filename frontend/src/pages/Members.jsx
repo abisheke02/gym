@@ -200,7 +200,7 @@ const Members = () => {
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-5 py-2.5 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-[#005c5b]/20 transition-all"
+          className="flex items-center gap-2 px-5 py-2.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-[#2563eb]/20 transition-all"
         >
           <Plus className="w-4 h-4" /> New Admission
         </button>
@@ -211,7 +211,7 @@ const Members = () => {
         {[
           { label: 'Active',  value: counts.active,  color: '#10b981', bg: '#ecfdf5', border: '#a7f3d0', icon: CheckCircle },
           { label: 'Expired', value: counts.expired, color: '#ef4444', bg: '#fef2f2', border: '#fecaca', icon: AlertTriangle },
-          { label: 'Total',   value: counts.all,     color: '#005c5b', bg: '#f0fdf9', border: '#99f6e4', icon: Users },
+          { label: 'Total',   value: counts.all,     color: '#2563eb', bg: '#f0fdf9', border: '#99f6e4', icon: Users },
           { label: 'Frozen',  value: counts.frozen,  color: '#3b82f6', bg: '#eff6ff', border: '#bfdbfe', icon: Zap },
         ].map(s => (
           <div key={s.label}
@@ -237,20 +237,20 @@ const Members = () => {
             placeholder="Search by name, phone or member ID..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 bg-white dark:bg-gray-800 rounded-xl text-sm font-bold placeholder:text-gray-300 outline-none border-2 border-gray-200 dark:border-gray-700 focus:border-[#005c5b] transition-all dark:text-white"
+            className="w-full pl-11 pr-4 py-3 bg-white dark:bg-gray-800 rounded-xl text-sm font-bold placeholder:text-gray-300 outline-none border-2 border-gray-200 dark:border-gray-700 focus:border-[#2563eb] transition-all dark:text-white"
           />
         </div>
         {/* View toggle */}
         <div className="flex bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
           <button
             onClick={() => setViewMode('grid')}
-            className={`p-3 transition-all ${viewMode === 'grid' ? 'bg-[#005c5b] text-white' : 'text-gray-400 hover:text-[#005c5b]'}`}
+            className={`p-3 transition-all ${viewMode === 'grid' ? 'bg-[#2563eb] text-white' : 'text-gray-400 hover:text-[#2563eb]'}`}
           >
             <LayoutGrid className="w-4 h-4" />
           </button>
           <button
             onClick={() => setViewMode('table')}
-            className={`p-3 transition-all ${viewMode === 'table' ? 'bg-[#005c5b] text-white' : 'text-gray-400 hover:text-[#005c5b]'}`}
+            className={`p-3 transition-all ${viewMode === 'table' ? 'bg-[#2563eb] text-white' : 'text-gray-400 hover:text-[#2563eb]'}`}
           >
             <List className="w-4 h-4" />
           </button>
@@ -265,8 +265,8 @@ const Members = () => {
             onClick={() => setActiveFilter(tab.key)}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest whitespace-nowrap transition-all border ${
               activeFilter === tab.key
-                ? 'bg-[#005c5b] text-white border-[#005c5b] shadow-md'
-                : 'bg-white dark:bg-gray-800 text-gray-500 border-gray-200 dark:border-gray-700 hover:border-[#005c5b]'
+                ? 'bg-[#2563eb] text-white border-[#2563eb] shadow-md'
+                : 'bg-white dark:bg-gray-800 text-gray-500 border-gray-200 dark:border-gray-700 hover:border-[#2563eb]'
             }`}
           >
             {tab.label}
@@ -282,7 +282,7 @@ const Members = () => {
       {/* ── Member List ── */}
       {loading ? (
         <div className="flex items-center justify-center h-48">
-          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#005c5b]" />
+          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#2563eb]" />
         </div>
       ) : filteredMembers.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700">
@@ -361,7 +361,7 @@ const Members = () => {
                       <span className="text-[11px] font-black text-gray-700 dark:text-gray-300 truncate">
                         {member.plan_name || 'No Plan'}
                       </span>
-                      <span className="text-[11px] font-black" style={{ color: '#005c5b' }}>
+                      <span className="text-[11px] font-black" style={{ color: '#2563eb' }}>
                         ₹{(member.plan_price || 0).toLocaleString()}
                       </span>
                     </div>
@@ -405,7 +405,7 @@ const Members = () => {
                     disabled={isCheckedInToday}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all"
                     style={{
-                      background: isCheckedInToday ? '#d1fae5' : '#005c5b',
+                      background: isCheckedInToday ? '#d1fae5' : '#2563eb',
                       color: isCheckedInToday ? '#059669' : 'white',
                       cursor: isCheckedInToday ? 'default' : 'pointer',
                     }}
@@ -426,7 +426,7 @@ const Members = () => {
                   {/* View */}
                   <Link
                     to={`/members/${member.id}`}
-                    className="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-[#005c5b] hover:text-white text-gray-500 dark:text-gray-300 transition-all"
+                    className="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-[#2563eb] hover:text-white text-gray-500 dark:text-gray-300 transition-all"
                     title="View Details"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -453,13 +453,13 @@ const Members = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700">
-                <tr className="text-[9px] font-black uppercase tracking-widest text-gray-400">
-                  <th className="px-4 py-3 text-left">Member</th>
-                  <th className="px-4 py-3 text-left">Phone</th>
-                  <th className="px-4 py-3 text-left">Plan</th>
-                  <th className="px-4 py-3 text-left">Expiry</th>
-                  <th className="px-4 py-3 text-left">Status</th>
-                  <th className="px-4 py-3 text-center">Actions</th>
+                <tr className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-[0.7rem] text-left">Member</th>
+                  <th className="px-4 py-[0.7rem] text-left">Phone</th>
+                  <th className="px-4 py-[0.7rem] text-left">Plan</th>
+                  <th className="px-4 py-[0.7rem] text-left">Expiry</th>
+                  <th className="px-4 py-[0.7rem] text-left">Status</th>
+                  <th className="px-4 py-[0.7rem] text-center">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -485,7 +485,7 @@ const Members = () => {
                       <td className="px-4 py-3 text-gray-500 font-bold">{member.phone}</td>
                       <td className="px-4 py-3">
                         <p className="font-bold text-gray-800 dark:text-gray-200">{member.plan_name || '—'}</p>
-                        <p className="text-[10px] font-black text-[#005c5b]">₹{(member.plan_price || 0).toLocaleString()}</p>
+                        <p className="text-[10px] font-black text-[#2563eb]">₹{(member.plan_price || 0).toLocaleString()}</p>
                       </td>
                       <td className="px-4 py-3">
                         <p className="font-bold text-gray-600 dark:text-gray-400">
@@ -508,7 +508,7 @@ const Members = () => {
                           <button onClick={() => setEditingMember(member)} className="p-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-amber-500 hover:text-white text-gray-500 transition-all" title="Edit">
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
-                          <Link to={`/members/${member.id}`} className="p-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-[#005c5b] hover:text-white text-gray-500 transition-all" title="View">
+                          <Link to={`/members/${member.id}`} className="p-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-[#2563eb] hover:text-white text-gray-500 transition-all" title="View">
                             <ChevronRight className="w-3.5 h-3.5" />
                           </Link>
                           {['owner', 'manager'].includes(user?.role) && (
@@ -545,11 +545,11 @@ const Members = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-1 ml-1">Admission Number</label>
-                  <input name="membership_id" className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-medium outline-none dark:text-white" placeholder="e.g. 1, 2, 3 (Optional)" />
+                  <input name="membership_id" className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-medium outline-none dark:text-white" placeholder="e.g. 1, 2, 3 (Optional)" />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-1 ml-1">Branch *</label>
-                  <select name="branch_id" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-medium outline-none dark:text-white">
+                  <select name="branch_id" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-medium outline-none dark:text-white">
                     <option value="">Select Branch</option>
                     {branches.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
                   </select>
@@ -559,18 +559,18 @@ const Members = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-1 ml-1">Full Name *</label>
-                  <input name="name" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-medium outline-none dark:text-white" placeholder="Enter full name" />
+                  <input name="name" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-medium outline-none dark:text-white" placeholder="Enter full name" />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-1 ml-1">Phone *</label>
-                  <input name="phone" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-medium outline-none dark:text-white" placeholder="10 Digit Number" />
+                  <input name="phone" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-medium outline-none dark:text-white" placeholder="10 Digit Number" />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-1 ml-1">Gender</label>
-                  <select name="gender" className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-medium outline-none dark:text-white">
+                  <select name="gender" className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-medium outline-none dark:text-white">
                     <option value="">Select Gender</option>
                     <option value="male">Male</option>
                     <option value="female">Female</option>
@@ -579,7 +579,7 @@ const Members = () => {
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-1 ml-1">Membership Plan *</label>
-                  <select name="plan_id" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-medium outline-none dark:text-white">
+                  <select name="plan_id" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-medium outline-none dark:text-white">
                     <option value="">Select Plan</option>
                     {plans.map(p => <option key={p.id} value={p.id}>{p.name} (₹{p.price})</option>)}
                   </select>
@@ -633,7 +633,7 @@ const Members = () => {
               
               <button 
                 type="submit" 
-                className="w-full py-4 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-lg shadow-lg mt-6 active:scale-[0.98] transition-all uppercase tracking-widest"
+                className="w-full py-4 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-lg shadow-lg mt-6 active:scale-[0.98] transition-all uppercase tracking-widest"
               >
                 Confirm Admission
               </button>

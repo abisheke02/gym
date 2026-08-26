@@ -124,7 +124,7 @@ const Attendance = () => {
   return (
     <div className="space-y-6 animate-fadeIn min-h-screen pb-24 dark:bg-[#0a0a0a]">
       {/* Header */}
-      <div className="bg-[#005c5b] text-white -mx-4 -mt-4 p-5 sticky top-0 z-[60] shadow-xl">
+      <div className="bg-[#2563eb] text-white -mx-4 -mt-4 p-5 sticky top-0 z-[60] shadow-xl">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-4">
             <button
@@ -168,7 +168,7 @@ const Attendance = () => {
       <div className="flex items-center justify-between px-6 py-4 bg-white dark:bg-gray-900 sticky top-[138px] z-50 border-y border-gray-50 dark:border-gray-800 shadow-sm">
         <button
           onClick={() => handleDateChange(-1)}
-          className="p-3 text-[#005c5b] hover:bg-gray-50 dark:hover:bg-gray-800 rounded-2xl"
+          className="p-3 text-[#2563eb] hover:bg-gray-50 dark:hover:bg-gray-800 rounded-2xl"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
@@ -176,10 +176,10 @@ const Attendance = () => {
           <p className="text-[10px] font-black uppercase text-gray-400 tracking-[0.4em] mb-1">
             Select Date
           </p>
-          <h3 className="text-[#005c5b] dark:text-[#01a2a1] font-black text-xl tracking-tighter">
+          <h3 className="text-[#2563eb] dark:text-[#fbbf24] font-black text-xl tracking-tighter">
             {formattedDate}
             {isToday && (
-              <span className="ml-2 text-[10px] bg-[#005c5b]/10 text-[#005c5b] px-2 py-0.5 rounded-full uppercase font-black">
+              <span className="ml-2 text-[10px] bg-[#2563eb]/10 text-[#2563eb] px-2 py-0.5 rounded-full uppercase font-black">
                 Today
               </span>
             )}
@@ -187,7 +187,7 @@ const Attendance = () => {
         </div>
         <button
           onClick={() => handleDateChange(1)}
-          className="p-3 text-[#005c5b] hover:bg-gray-50 dark:hover:bg-gray-800 rounded-2xl"
+          className="p-3 text-[#2563eb] hover:bg-gray-50 dark:hover:bg-gray-800 rounded-2xl"
         >
           <ChevronRight className="w-6 h-6" />
         </button>
@@ -197,7 +197,7 @@ const Attendance = () => {
         {/* Stats Cards */}
         <div className="grid grid-cols-3 gap-3">
           {[
-            { label: 'Today', value: stats.today, color: 'text-[#005c5b]' },
+            { label: 'Today', value: stats.today, color: 'text-[#2563eb]' },
             { label: 'This Week', value: stats.this_week, color: 'text-blue-500' },
             { label: 'This Month', value: stats.this_month, color: 'text-purple-500' },
           ].map((s) => (
@@ -216,7 +216,7 @@ const Attendance = () => {
         {/* Present/Absent Summary */}
         <div className="gym-card bg-white dark:bg-gray-800 p-6 rounded-[2.5rem] border-none shadow-2xl relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
-            <ShieldCheck className="w-24 h-24 text-[#005c5b]" />
+            <ShieldCheck className="w-24 h-24 text-[#2563eb]" />
           </div>
 
           <div className="flex items-center justify-around mb-8 relative z-10">
@@ -230,10 +230,10 @@ const Attendance = () => {
             </div>
             <div className="w-px h-10 bg-gray-100 dark:bg-gray-700" />
             <div className="text-center">
-              <p className="text-[10px] uppercase font-black text-[#005c5b] tracking-widest mb-1">
+              <p className="text-[10px] uppercase font-black text-[#2563eb] tracking-widest mb-1">
                 Present
               </p>
-              <p className="text-3xl font-black text-[#005c5b] dark:text-[#01a2a1]">
+              <p className="text-3xl font-black text-[#2563eb] dark:text-[#fbbf24]">
                 {presentCount}
               </p>
             </div>
@@ -259,7 +259,7 @@ const Attendance = () => {
                 onClick={() => setFilter(btn.id)}
                 className={`flex-1 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all min-w-[60px] ${
                   filter === btn.id
-                    ? 'bg-[#005c5b] text-white shadow-lg'
+                    ? 'bg-[#2563eb] text-white shadow-lg'
                     : 'text-gray-500'
                 }`}
               >
@@ -271,20 +271,20 @@ const Attendance = () => {
 
         {/* Search */}
         <div className="relative group">
-          <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#005c5b] transition-colors" />
+          <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#2563eb] transition-colors" />
           <input
             type="text"
             placeholder="Search member name or phone..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-14 pr-4 py-4 bg-white dark:bg-gray-800 border-none rounded-[2rem] shadow-xl font-bold dark:text-white outline-none ring-2 ring-transparent focus:ring-[#005c5b] transition-all"
+            className="w-full pl-14 pr-4 py-4 bg-white dark:bg-gray-800 border-none rounded-[2rem] shadow-xl font-bold dark:text-white outline-none ring-2 ring-transparent focus:ring-[#2563eb] transition-all"
           />
         </div>
 
         {/* Member List */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#005c5b]" />
+            <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#2563eb]" />
           </div>
         ) : filteredMembers.length === 0 ? (
           <div className="bg-white dark:bg-gray-800 rounded-[3rem] shadow-2xl p-16 flex flex-col items-center justify-center text-center">
@@ -369,7 +369,7 @@ const Attendance = () => {
                           ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
                           : isCheckedIn
                           ? 'bg-orange-500 hover:bg-orange-600 text-white'
-                          : 'bg-[#005c5b] hover:bg-[#004746] text-white'
+                          : 'bg-[#2563eb] hover:bg-[#1d4ed8] text-white'
                       }`}
                     >
                       {isActioning ? (

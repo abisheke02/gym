@@ -230,7 +230,7 @@ const Branches = () => {
                             </div>
                             <button 
                               onClick={(e) => { e.stopPropagation(); setAddingToBranch(branch.id); setShowMemberModal(true); }}
-                              className="w-10 h-10 bg-gym-accent hover:bg-[#004746] text-white rounded-xl flex items-center justify-center transition-colors shadow-md"
+                              className="w-10 h-10 bg-gym-accent hover:bg-[#1d4ed8] text-white rounded-xl flex items-center justify-center transition-colors shadow-md"
                               title="Add Member Directly"
                             >
                               <Plus className="w-5 h-5" />
@@ -245,23 +245,23 @@ const Branches = () => {
                       {branchMembers[branch.id]?.length > 0 ? (
                         <div className="overflow-x-auto">
                           <table className="w-full text-sm text-left text-gray-600">
-                            <thead className="text-xs text-gray-500 uppercase bg-gray-200/50 rounded-lg">
+                            <thead className="text-[11px] font-bold text-gray-500 uppercase tracking-wider bg-gray-50 border-b border-gray-200">
                               <tr>
-                                <th className="px-4 py-2">ID</th>
-                                <th className="px-4 py-2">Name</th>
-                                <th className="px-4 py-2">Phone</th>
-                                <th className="px-4 py-2">Plan</th>
-                                <th className="px-4 py-2">Status</th>
+                                <th className="px-4 py-[0.7rem]">ID</th>
+                                <th className="px-4 py-[0.7rem]">Name</th>
+                                <th className="px-4 py-[0.7rem]">Phone</th>
+                                <th className="px-4 py-[0.7rem]">Plan</th>
+                                <th className="px-4 py-[0.7rem]">Status</th>
                               </tr>
                             </thead>
-                            <tbody>
+                            <tbody className="divide-y divide-gray-100">
                               {branchMembers[branch.id].map(member => (
-                                <tr key={member.id} className="border-b border-gray-100 hover:bg-white transition-colors">
-                                  <td className="px-4 py-2 font-medium text-gym-accent">{member.membership_id || '-'}</td>
-                                  <td className="px-4 py-2 font-semibold text-gray-900">{member.name}</td>
-                                  <td className="px-4 py-2">{member.phone}</td>
-                                  <td className="px-4 py-2"><span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs">{member.plan_name || 'N/A'}</span></td>
-                                  <td className="px-4 py-2">
+                                <tr key={member.id} className="hover:bg-gray-50 transition-colors">
+                                  <td className="px-4 py-[0.7rem] font-medium text-gym-accent">{member.membership_id || '-'}</td>
+                                  <td className="px-4 py-[0.7rem] font-semibold text-gray-900">{member.name}</td>
+                                  <td className="px-4 py-[0.7rem]">{member.phone}</td>
+                                  <td className="px-4 py-[0.7rem]"><span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs">{member.plan_name || 'N/A'}</span></td>
+                                  <td className="px-4 py-[0.7rem]">
                                     <span className={`px-2 py-1 rounded text-xs ${
                                       member.status === 'active' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'
                                     }`}>
@@ -289,7 +289,7 @@ const Branches = () => {
       <div className="fixed bottom-6 right-6">
           <button 
             onClick={() => { setEditingBranch(null); setShowModal(true); }}
-            className="flex items-center gap-2 px-6 py-4 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl shadow-2xl transition-all transform hover:scale-105"
+            className="flex items-center gap-2 px-6 py-4 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl shadow-2xl transition-all transform hover:scale-105"
           >
             <Plus className="w-6 h-6" />
             <span className="font-bold">Add Gym Branch</span>
@@ -313,7 +313,7 @@ const Branches = () => {
                   name="name" 
                   required 
                   defaultValue={editingBranch?.name} 
-                  className="w-full px-4 py-3 bg-gray-50 border-2 border-transparent focus:border-[#005c5b] focus:bg-white rounded-xl text-gray-900 font-medium transition-all outline-none" 
+                  className="w-full px-4 py-3 bg-gray-50 border-2 border-transparent focus:border-[#2563eb] focus:bg-white rounded-xl text-gray-900 font-medium transition-all outline-none" 
                   placeholder="Ironman Fitness..." 
                 />
               </div>
@@ -322,7 +322,7 @@ const Branches = () => {
                 <textarea 
                   name="address" 
                   defaultValue={editingBranch?.address} 
-                  className="w-full px-4 py-3 bg-gray-50 border-2 border-transparent focus:border-[#005c5b] focus:bg-white rounded-xl text-gray-900 font-medium transition-all outline-none" 
+                  className="w-full px-4 py-3 bg-gray-50 border-2 border-transparent focus:border-[#2563eb] focus:bg-white rounded-xl text-gray-900 font-medium transition-all outline-none" 
                   rows="2"
                   placeholder="Store location..."
                 ></textarea>
@@ -332,13 +332,13 @@ const Branches = () => {
                 <input 
                   name="phone" 
                   defaultValue={editingBranch?.phone} 
-                  className="w-full px-4 py-3 bg-gray-50 border-2 border-transparent focus:border-[#005c5b] focus:bg-white rounded-xl text-gray-900 font-medium transition-all outline-none" 
+                  className="w-full px-4 py-3 bg-gray-50 border-2 border-transparent focus:border-[#2563eb] focus:bg-white rounded-xl text-gray-900 font-medium transition-all outline-none" 
                   placeholder="+91 00000 00000" 
                 />
               </div>
               <button 
                 type="submit" 
-                className="w-full py-4 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-lg shadow-lg transition-all"
+                className="w-full py-4 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-lg shadow-lg transition-all"
               >
                 {editingBranch ? 'Update Details' : 'Save Branch'}
               </button>
@@ -399,7 +399,7 @@ const Branches = () => {
               
               <button 
                 type="submit" 
-                className="w-full py-4 bg-gym-accent hover:bg-[#004746] text-white rounded-xl font-black text-lg shadow-lg mt-4"
+                className="w-full py-4 bg-gym-accent hover:bg-[#1d4ed8] text-white rounded-xl font-black text-lg shadow-lg mt-4"
               >
                 Create Member
               </button>
