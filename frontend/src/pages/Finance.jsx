@@ -168,11 +168,11 @@ const Finance = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-gray-50 dark:bg-gray-900/50">
-                <tr className="text-[10px] font-black uppercase tracking-widest text-gray-400">
-                  <th className="px-4 py-3 text-left">Member</th>
-                  <th className="px-4 py-3 text-left">Amount</th>
-                  <th className="px-4 py-3 text-left">Mode</th>
-                  <th className="px-4 py-3 text-left">Date</th>
+                <tr className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-[0.7rem] text-left">Member</th>
+                  <th className="px-4 py-[0.7rem] text-left">Amount</th>
+                  <th className="px-4 py-[0.7rem] text-left">Mode</th>
+                  <th className="px-4 py-[0.7rem] text-left">Date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -191,11 +191,11 @@ const Finance = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-gray-50 dark:bg-gray-900/50">
-                <tr className="text-[10px] font-black uppercase tracking-widest text-gray-400">
-                  <th className="px-4 py-3 text-left">Category</th>
-                  <th className="px-4 py-3 text-left">Amount</th>
-                  <th className="px-4 py-3 text-left">Description</th>
-                  <th className="px-4 py-3 text-left">Date</th>
+                <tr className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-[0.7rem] text-left">Category</th>
+                  <th className="px-4 py-[0.7rem] text-left">Amount</th>
+                  <th className="px-4 py-[0.7rem] text-left">Description</th>
+                  <th className="px-4 py-[0.7rem] text-left">Date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -228,12 +228,12 @@ const Finance = () => {
               </div>
               <table className="w-full text-xs">
                 <thead className="bg-gray-50 dark:bg-gray-900/50">
-                  <tr className="text-[10px] font-black uppercase tracking-widest text-gray-400">
-                    <th className="px-4 py-3 text-left">Member</th>
-                    <th className="px-4 py-3 text-left">Plan</th>
-                    <th className="px-4 py-3 text-left">Plan Price</th>
-                    <th className="px-4 py-3 text-left">Total Paid</th>
-                    <th className="px-4 py-3 text-left">Pending</th>
+                  <tr className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                    <th className="px-4 py-[0.7rem] text-left">Member</th>
+                    <th className="px-4 py-[0.7rem] text-left">Plan</th>
+                    <th className="px-4 py-[0.7rem] text-left">Plan Price</th>
+                    <th className="px-4 py-[0.7rem] text-left">Total Paid</th>
+                    <th className="px-4 py-[0.7rem] text-left">Pending</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-700">

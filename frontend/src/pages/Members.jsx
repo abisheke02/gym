@@ -453,13 +453,13 @@ const Members = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700">
-                <tr className="text-[9px] font-black uppercase tracking-widest text-gray-400">
-                  <th className="px-4 py-3 text-left">Member</th>
-                  <th className="px-4 py-3 text-left">Phone</th>
-                  <th className="px-4 py-3 text-left">Plan</th>
-                  <th className="px-4 py-3 text-left">Expiry</th>
-                  <th className="px-4 py-3 text-left">Status</th>
-                  <th className="px-4 py-3 text-center">Actions</th>
+                <tr className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-[0.7rem] text-left">Member</th>
+                  <th className="px-4 py-[0.7rem] text-left">Phone</th>
+                  <th className="px-4 py-[0.7rem] text-left">Plan</th>
+                  <th className="px-4 py-[0.7rem] text-left">Expiry</th>
+                  <th className="px-4 py-[0.7rem] text-left">Status</th>
+                  <th className="px-4 py-[0.7rem] text-center">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">

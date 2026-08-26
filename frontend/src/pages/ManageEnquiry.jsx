@@ -79,12 +79,12 @@ const ManageEnquiry = () => {
   };
 
   const statusMap = {
-    new: { label: 'New', color: 'bg-blue-500/10 text-blue-500 border-blue-200 dark:border-blue-500/30' },
-    contacted: { label: 'Contacted', color: 'bg-amber-500/10 text-amber-500 border-amber-200 dark:border-amber-500/30' },
-    visited: { label: 'Visited', color: 'bg-indigo-500/10 text-indigo-500 border-indigo-200 dark:border-indigo-500/30' },
-    trial: { label: 'Trial', color: 'bg-cyan-500/10 text-cyan-500 border-cyan-200 dark:border-cyan-500/30' },
-    joined: { label: 'Joined', color: 'bg-emerald-500/10 text-emerald-500 border-emerald-200 dark:border-emerald-500/30' },
-    lost: { label: 'Lost', color: 'bg-rose-500/10 text-rose-500 border-rose-200 dark:border-rose-500/30' }
+    new: { label: 'New' },
+    contacted: { label: 'Contacted' },
+    visited: { label: 'Visited' },
+    trial: { label: 'Trial' },
+    joined: { label: 'Joined' },
+    lost: { label: 'Lost' }
   };
 
   const filteredLeads = leads.filter(lead =>
@@ -192,13 +192,13 @@ const ManageEnquiry = () => {
           <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm whitespace-nowrap">
-                <thead className="bg-gray-50/50 dark:bg-gray-900/50 text-gray-400 dark:text-gray-500 text-[10px] font-black uppercase tracking-widest border-b border-gray-100 dark:border-gray-700">
+                <thead className="bg-gray-50 dark:bg-gray-900/50 text-gray-500 dark:text-gray-400 text-[11px] font-bold uppercase tracking-wider border-b border-gray-200 dark:border-gray-700">
                   <tr>
-                    <th className="px-6 py-4">Lead Name</th>
-                    <th className="px-6 py-4">Contact Detail</th>
-                    <th className="px-6 py-4">SLA Alert</th>
-                    <th className="px-6 py-4">Pipeline Status</th>
-                    <th className="px-6 py-4 text-center">Action</th>
+                    <th className="px-6 py-[0.7rem]">Lead Name</th>
+                    <th className="px-6 py-[0.7rem]">Contact Detail</th>
+                    <th className="px-6 py-[0.7rem]">SLA Alert</th>
+                    <th className="px-6 py-[0.7rem]">Pipeline Status</th>
+                    <th className="px-6 py-[0.7rem] text-center">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -236,7 +236,7 @@ const ManageEnquiry = () => {
                         )}
                       </td>
                       <td className="px-6 py-4">
-                        <span className={`inline-flex items-center justify-center px-3 py-1 rounded-lg text-xs font-black uppercase tracking-widest border border-current ${statusMap[lead.status]?.color || 'text-gray-400'}`}>
+                        <span className={`status-badge status-${lead.status}`}>
                           {statusMap[lead.status]?.label || lead.status}
                         </span>
                       </td>

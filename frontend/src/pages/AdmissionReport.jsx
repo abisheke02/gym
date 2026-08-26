@@ -177,12 +177,12 @@ const AdmissionReport = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-gray-50 dark:bg-gray-900/50">
-                <tr className="text-[9px] font-black uppercase tracking-widest text-gray-400">
-                  <th className="px-4 py-3 text-left">Member</th>
-                  <th className="px-4 py-3 text-left">Amount</th>
-                  <th className="px-4 py-3 text-left">Mode</th>
-                  <th className="px-4 py-3 text-left">Date</th>
-                  <th className="px-4 py-3 text-left">Branch</th>
+                <tr className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-[0.7rem] text-left">Member</th>
+                  <th className="px-4 py-[0.7rem] text-left">Amount</th>
+                  <th className="px-4 py-[0.7rem] text-left">Mode</th>
+                  <th className="px-4 py-[0.7rem] text-left">Date</th>
+                  <th className="px-4 py-[0.7rem] text-left">Branch</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">

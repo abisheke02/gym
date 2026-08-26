@@ -245,23 +245,23 @@ const Branches = () => {
                       {branchMembers[branch.id]?.length > 0 ? (
                         <div className="overflow-x-auto">
                           <table className="w-full text-sm text-left text-gray-600">
-                            <thead className="text-xs text-gray-500 uppercase bg-gray-200/50 rounded-lg">
+                            <thead className="text-[11px] font-bold text-gray-500 uppercase tracking-wider bg-gray-50 border-b border-gray-200">
                               <tr>
-                                <th className="px-4 py-2">ID</th>
-                                <th className="px-4 py-2">Name</th>
-                                <th className="px-4 py-2">Phone</th>
-                                <th className="px-4 py-2">Plan</th>
-                                <th className="px-4 py-2">Status</th>
+                                <th className="px-4 py-[0.7rem]">ID</th>
+                                <th className="px-4 py-[0.7rem]">Name</th>
+                                <th className="px-4 py-[0.7rem]">Phone</th>
+                                <th className="px-4 py-[0.7rem]">Plan</th>
+                                <th className="px-4 py-[0.7rem]">Status</th>
                               </tr>
                             </thead>
-                            <tbody>
+                            <tbody className="divide-y divide-gray-100">
                               {branchMembers[branch.id].map(member => (
-                                <tr key={member.id} className="border-b border-gray-100 hover:bg-white transition-colors">
-                                  <td className="px-4 py-2 font-medium text-gym-accent">{member.membership_id || '-'}</td>
-                                  <td className="px-4 py-2 font-semibold text-gray-900">{member.name}</td>
-                                  <td className="px-4 py-2">{member.phone}</td>
-                                  <td className="px-4 py-2"><span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs">{member.plan_name || 'N/A'}</span></td>
-                                  <td className="px-4 py-2">
+                                <tr key={member.id} className="hover:bg-gray-50 transition-colors">
+                                  <td className="px-4 py-[0.7rem] font-medium text-gym-accent">{member.membership_id || '-'}</td>
+                                  <td className="px-4 py-[0.7rem] font-semibold text-gray-900">{member.name}</td>
+                                  <td className="px-4 py-[0.7rem]">{member.phone}</td>
+                                  <td className="px-4 py-[0.7rem]"><span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs">{member.plan_name || 'N/A'}</span></td>
+                                  <td className="px-4 py-[0.7rem]">
                                     <span className={`px-2 py-1 rounded text-xs ${
                                       member.status === 'active' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'
                                     }`}>

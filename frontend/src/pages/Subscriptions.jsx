@@ -237,12 +237,12 @@ const Subscriptions = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-gray-50 dark:bg-gray-900/50">
-                <tr className="text-[10px] font-black uppercase tracking-widest text-gray-400">
-                  <th className="px-4 py-2.5 text-left">Plan</th>
-                  <th className="px-4 py-2.5 text-left">Amount</th>
-                  <th className="px-4 py-2.5 text-left">Period</th>
-                  <th className="px-4 py-2.5 text-left">Payment ID</th>
-                  <th className="px-4 py-2.5 text-left">Status</th>
+                <tr className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-[0.7rem] text-left">Plan</th>
+                  <th className="px-4 py-[0.7rem] text-left">Amount</th>
+                  <th className="px-4 py-[0.7rem] text-left">Period</th>
+                  <th className="px-4 py-[0.7rem] text-left">Payment ID</th>
+                  <th className="px-4 py-[0.7rem] text-left">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
