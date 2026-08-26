@@ -54,7 +54,7 @@ const Login = () => {
             onClick={() => { setMode('staff'); setEmail(''); setPassword(''); }}
             className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
               !isOwnerMode
-                ? 'bg-[#005c5b] text-white shadow-lg'
+                ? 'bg-[#2563eb] text-white shadow-lg'
                 : 'text-gray-400 hover:text-gray-200'
             }`}
           >
@@ -88,10 +88,10 @@ const Login = () => {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-2 p-3 bg-[#005c5b]/10 rounded-xl border border-[#005c5b]/20">
-                <Users className="w-4 h-4 text-[#01a2a1] shrink-0" />
+              <div className="flex items-center gap-2 p-3 bg-[#2563eb]/10 rounded-xl border border-[#2563eb]/20">
+                <Users className="w-4 h-4 text-[#fbbf24] shrink-0" />
                 <div>
-                  <p className="text-xs font-black text-[#01a2a1] uppercase tracking-widest">Branch Staff</p>
+                  <p className="text-xs font-black text-[#fbbf24] uppercase tracking-widest">Branch Staff</p>
                   <p className="text-[10px] text-gray-400">Access limited to your assigned branch</p>
                 </div>
               </div>
@@ -149,7 +149,7 @@ const Login = () => {
               className={`w-full py-2.5 flex items-center justify-center gap-2 mt-2 rounded-xl font-black text-sm uppercase tracking-widest text-white transition-all active:scale-[0.98] disabled:opacity-60 ${
                 isOwnerMode
                   ? 'bg-amber-500 hover:bg-amber-600 shadow-lg shadow-amber-500/20'
-                  : 'bg-[#005c5b] hover:bg-[#004746] shadow-lg shadow-[#005c5b]/20'
+                  : 'bg-[#2563eb] hover:bg-[#1d4ed8] shadow-lg shadow-[#2563eb]/20'
               }`}
             >
               {loading

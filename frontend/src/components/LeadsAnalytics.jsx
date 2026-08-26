@@ -12,15 +12,15 @@ import { plansAPI } from '../services/api';
 
 const STAGE_ORDER = ['new', 'contacted', 'visited', 'trial', 'joined', 'lost'];
 const STAGE_LABELS = { new: 'New', contacted: 'Contacted', visited: 'Visited', trial: 'Trial', joined: 'Joined', lost: 'Lost' };
-const STAGE_COLORS = { new: '#2a78d6', contacted: '#4a3aa7', visited: '#eda100', trial: '#eb6834', joined: '#0ca30c', lost: '#d03b3b' };
+const STAGE_COLORS = { new: '#475569', contacted: '#0891b2', visited: '#7c3aed', trial: '#d97706', joined: '#16a34a', lost: '#dc2626' };
 const STAGE_WEIGHT = { new: 0.1, contacted: 0.25, visited: 0.4, trial: 0.6, joined: 1, lost: 0 };
-const SOURCE_COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#e34948'];
+const SOURCE_COLORS = ['#2563eb', '#d97706', '#0891b2', '#f59e0b', '#7c3aed', '#16a34a', '#475569', '#dc2626'];
 
 const tooltipStyle = { borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)', fontWeight: 'bold' };
 
 const CardShell = ({ title, icon: Icon, accent, iconBg, children }) => (
   <div
-    className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
+    className="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
     style={{ borderTop: `3px solid ${accent}` }}
   >
     <div className="flex items-center gap-2 px-5 py-4 border-b border-gray-100 dark:border-gray-700">
@@ -80,10 +80,10 @@ const LeadsAnalytics = ({ leads }) => {
   const closedWonValue = Math.round(joinedLeads.length * avgPrice);
 
   const kpis = [
-    { label: 'Open Pipeline', value: openLeads.length, sub: `≈ ₹${openPipelineValue.toLocaleString('en-IN')}`, accent: '#2a78d6', bg: '#eff6ff', icon: Layers },
-    { label: 'Weighted Open', value: `₹${weightedOpenValue.toLocaleString('en-IN')}`, sub: `${openLeads.length} in progress`, accent: '#4a3aa7', bg: '#f5f3ff', icon: Wallet },
-    { label: 'Closed Won', value: joinedLeads.length, sub: `≈ ₹${closedWonValue.toLocaleString('en-IN')}`, accent: '#0ca30c', bg: '#ecfdf5', icon: Award },
-    { label: 'Win Rate', value: `${winRate}%`, sub: `${joinedLeads.length} won / ${lostLeads.length} lost`, accent: '#eb6834', bg: '#fff7ed', icon: Target },
+    { label: 'Open Pipeline', value: openLeads.length, sub: `≈ ₹${openPipelineValue.toLocaleString('en-IN')}`, kpi: 'kpi-1', icon: Layers },
+    { label: 'Weighted Open', value: `₹${weightedOpenValue.toLocaleString('en-IN')}`, sub: `${openLeads.length} in progress`, kpi: 'kpi-2', icon: Wallet },
+    { label: 'Closed Won', value: joinedLeads.length, sub: `≈ ₹${closedWonValue.toLocaleString('en-IN')}`, kpi: 'kpi-3', icon: Award },
+    { label: 'Win Rate', value: `${winRate}%`, sub: `${joinedLeads.length} won / ${lostLeads.length} lost`, kpi: 'kpi-4', icon: Target },
   ];
 
   const trendData = useMemo(() => {
@@ -129,18 +129,14 @@ const LeadsAnalytics = ({ leads }) => {
         {kpis.map((k) => {
           const Icon = k.icon;
           return (
-            <div
-              key={k.label}
-              className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden"
-              style={{ borderTop: `3px solid ${k.accent}` }}
-            >
-              <div className="p-4">
-                <div className="p-2 rounded-xl inline-flex mb-3" style={{ background: k.bg }}>
-                  <Icon className="w-4 h-4" style={{ color: k.accent }} />
+            <div key={k.label} className={`kpi-tile ${k.kpi}`}>
+              <div className="relative p-4">
+                <div className="p-2 rounded-xl inline-flex mb-3 bg-white/15">
+                  <Icon className="w-4 h-4 text-white" />
                 </div>
-                <p className="text-xl font-black" style={{ color: k.accent }}>{k.value}</p>
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1">{k.label}</p>
-                <p className="text-[10px] text-gray-400 mt-0.5">{k.sub}</p>
+                <p className="text-xl font-black text-white">{k.value}</p>
+                <p className="text-[10px] font-black text-white/75 uppercase tracking-widest mt-1">{k.label}</p>
+                <p className="text-[10px] text-white/60 mt-0.5">{k.sub}</p>
               </div>
             </div>
           );
@@ -149,7 +145,7 @@ const LeadsAnalytics = ({ leads }) => {
 
       {/* Donut + Pipeline by Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <CardShell title="By Lead Source" icon={PieIcon} accent="#2a78d6" iconBg="#eff6ff">
+        <CardShell title="By Lead Source" icon={PieIcon} accent="#2563eb" iconBg="#eff6ff">
           {sourceData.length === 0 ? (
             <EmptyState label="No leads yet" />
           ) : (
@@ -181,7 +177,7 @@ const LeadsAnalytics = ({ leads }) => {
           )}
         </CardShell>
 
-        <CardShell title="Pipeline by Stage" icon={BarChart3} accent="#4a3aa7" iconBg="#f5f3ff">
+        <CardShell title="Pipeline by Stage" icon={BarChart3} accent="#7c3aed" iconBg="#f5f3ff">
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={stageData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
@@ -198,7 +194,7 @@ const LeadsAnalytics = ({ leads }) => {
 
       {/* Trend + Staff */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <CardShell title="Leads Trend (8 Weeks)" icon={TrendingUp} accent="#0ca30c" iconBg="#ecfdf5">
+        <CardShell title="Leads Trend (8 Weeks)" icon={TrendingUp} accent="#16a34a" iconBg="#ecfdf5">
           <ResponsiveContainer width="100%" height={240}>
             <LineChart data={trendData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
@@ -212,7 +208,7 @@ const LeadsAnalytics = ({ leads }) => {
           </ResponsiveContainer>
         </CardShell>
 
-        <CardShell title="Open Leads by Staff" icon={Users2} accent="#eb6834" iconBg="#fff7ed">
+        <CardShell title="Open Leads by Staff" icon={Users2} accent="#d97706" iconBg="#fff7ed">
           {staffData.length === 0 ? (
             <EmptyState label="No open leads assigned" />
           ) : (

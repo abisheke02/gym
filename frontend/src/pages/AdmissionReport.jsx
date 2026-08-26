@@ -77,7 +77,7 @@ const AdmissionReport = () => {
   return (
     <div className="space-y-6 animate-fadeIn min-h-screen dark:bg-[#0a0a0a] pb-40">
       {/* Header */}
-      <div className="flex items-center justify-between bg-[#005c5b] -mx-4 -mt-4 p-5 sticky top-0 z-50 text-white shadow-xl">
+      <div className="flex items-center justify-between bg-[#2563eb] -mx-4 -mt-4 p-5 sticky top-0 z-50 text-white shadow-xl">
         <div className="flex items-center gap-4">
           <button onClick={() => navigate(-1)} className="p-2 -ml-2 hover:bg-white/10 rounded-full transition-colors">
             <ChevronLeft className="w-6 h-6" />
@@ -95,15 +95,15 @@ const AdmissionReport = () => {
       {/* Date Filters */}
       <div className="gym-card bg-white dark:bg-gray-800 rounded-3xl p-6 shadow-xl border-none space-y-6">
         <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4 text-[#005c5b]" />
+          <Filter className="w-4 h-4 text-[#2563eb]" />
           <h4 className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Accounting Period</h4>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
             <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest px-1">Start Date</label>
-            <div className="flex items-center gap-3 bg-gray-50 dark:bg-gray-900/50 rounded-2xl px-5 py-4 border border-gray-100 dark:border-gray-700 focus-within:border-[#005c5b] transition-all">
-              <Calendar className="w-5 h-5 text-[#005c5b]" />
+            <div className="flex items-center gap-3 bg-gray-50 dark:bg-gray-900/50 rounded-2xl px-5 py-4 border border-gray-100 dark:border-gray-700 focus-within:border-[#2563eb] transition-all">
+              <Calendar className="w-5 h-5 text-[#2563eb]" />
               <input
                 type="date"
                 value={dateRange.startDate}
@@ -114,8 +114,8 @@ const AdmissionReport = () => {
           </div>
           <div className="space-y-2">
             <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest px-1">End Date</label>
-            <div className="flex items-center gap-3 bg-gray-50 dark:bg-gray-900/50 rounded-2xl px-5 py-4 border border-gray-100 dark:border-gray-700 focus-within:border-[#005c5b] transition-all">
-              <Calendar className="w-5 h-5 text-[#005c5b]" />
+            <div className="flex items-center gap-3 bg-gray-50 dark:bg-gray-900/50 rounded-2xl px-5 py-4 border border-gray-100 dark:border-gray-700 focus-within:border-[#2563eb] transition-all">
+              <Calendar className="w-5 h-5 text-[#2563eb]" />
               <input
                 type="date"
                 value={dateRange.endDate}
@@ -130,7 +130,7 @@ const AdmissionReport = () => {
           <button
             onClick={fetchReport}
             disabled={loading}
-            className="flex-1 flex items-center justify-center gap-2 py-4 bg-[#005c5b] text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-[#005c5b]/30 active:scale-95 transition-all disabled:opacity-60"
+            className="flex-1 flex items-center justify-center gap-2 py-4 bg-[#2563eb] text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-[#2563eb]/30 active:scale-95 transition-all disabled:opacity-60"
           >
             {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Activity className="w-4 h-4" />}
             Generate Report
@@ -155,7 +155,7 @@ const AdmissionReport = () => {
         <div className="grid grid-cols-3 gap-3">
           {Object.entries(paymentModeCount).map(([mode, count]) => (
             <div key={mode} className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm text-center">
-              <p className="text-xl font-black text-[#005c5b] dark:text-[#01a2a1]">{count}</p>
+              <p className="text-xl font-black text-[#2563eb] dark:text-[#fbbf24]">{count}</p>
               <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest mt-1">{mode}</p>
             </div>
           ))}
@@ -165,7 +165,7 @@ const AdmissionReport = () => {
       {/* Payment Table */}
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#005c5b]" />
+          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#2563eb]" />
         </div>
       ) : payments.length > 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden">
@@ -189,7 +189,7 @@ const AdmissionReport = () => {
                 {payments.map((p) => (
                   <tr key={p.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/30">
                     <td className="px-4 py-3 font-bold text-gray-900 dark:text-white">{p.member_name || '—'}</td>
-                    <td className="px-4 py-3 font-black text-[#005c5b] dark:text-[#01a2a1]">₹{parseFloat(p.amount).toLocaleString()}</td>
+                    <td className="px-4 py-3 font-black text-[#2563eb] dark:text-[#fbbf24]">₹{parseFloat(p.amount).toLocaleString()}</td>
                     <td className="px-4 py-3">
                       <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded font-black uppercase text-[10px]">
                         {p.payment_mode || '—'}
@@ -211,7 +211,7 @@ const AdmissionReport = () => {
 
       {/* Floating Total */}
       <div className="fixed bottom-24 left-6 right-6 lg:left-auto lg:right-6 lg:w-96 z-40">
-        <div className="bg-[#005c5b] text-white rounded-3xl p-6 shadow-2xl overflow-hidden relative">
+        <div className="bg-[#2563eb] text-white rounded-3xl p-6 shadow-2xl overflow-hidden relative">
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-bl-[80px] -mr-8 -mt-8" />
           <div className="flex items-center justify-between relative z-10">
             <div className="space-y-1">

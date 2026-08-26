@@ -201,18 +201,18 @@ const AdminPanel = () => {
         </div>
 
         {/* Sync */}
-        <div className="mt-12 bg-[#005c5b]/10 border border-[#005c5b]/30 p-6 rounded-3xl flex items-center gap-6">
-          <div className="bg-[#005c5b] p-3 rounded-2xl shrink-0">
+        <div className="mt-12 bg-[#2563eb]/10 border border-[#2563eb]/30 p-6 rounded-3xl flex items-center gap-6">
+          <div className="bg-[#2563eb] p-3 rounded-2xl shrink-0">
             <Activity className="w-6 h-6 text-white" />
           </div>
           <div className="flex-1">
-            <h4 className="text-[#01a2a1] font-bold mb-0.5">System Sync</h4>
+            <h4 className="text-[#fbbf24] font-bold mb-0.5">System Sync</h4>
             <p className="text-gray-400 text-sm">Trigger a manual sync of scheduler and cached data.</p>
           </div>
           <button
             onClick={handleSync}
             disabled={loading}
-            className="px-6 py-2 bg-[#005c5b] hover:bg-[#004746] text-white font-bold rounded-xl transition-colors disabled:opacity-50 flex items-center gap-2"
+            className="px-6 py-2 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold rounded-xl transition-colors disabled:opacity-50 flex items-center gap-2"
           >
             {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
             {loading ? 'Syncing...' : 'Sync Now'}

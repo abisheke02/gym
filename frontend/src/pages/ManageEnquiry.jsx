@@ -103,14 +103,14 @@ const ManageEnquiry = () => {
         <div className="flex gap-4">
            <button
              onClick={() => setShowBulkModal(true)}
-             className="px-6 py-3 bg-white dark:bg-gray-800 text-[#005c5b] dark:text-[#01a2a1] rounded-2xl font-black text-xs uppercase tracking-widest border border-gray-100 dark:border-gray-700 shadow-sm transition-all hover:border-[#005c5b] flex items-center gap-2"
+             className="px-6 py-3 bg-white dark:bg-gray-800 text-[#2563eb] dark:text-[#fbbf24] rounded-2xl font-black text-xs uppercase tracking-widest border border-gray-100 dark:border-gray-700 shadow-sm transition-all hover:border-[#2563eb] flex items-center gap-2"
            >
              <Download className="w-4 h-4" />
              Import Bulk
            </button>
            <button
              onClick={() => setShowModal(true)}
-             className="btn-primary flex items-center gap-3 px-8 shadow-xl shadow-[#005c5b]/30"
+             className="btn-primary flex items-center gap-3 px-8 shadow-xl shadow-[#2563eb]/30"
            >
              <Plus className="w-5 h-5" />
              <span className="uppercase tracking-widest text-[11px]">New Lead</span>
@@ -120,13 +120,13 @@ const ManageEnquiry = () => {
 
       {/* Quick Summary Banner */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-         <div className="gym-card p-6 bg-[#005c5b] text-white border-none">
+         <div className="gym-card p-6 bg-[#2563eb] text-white border-none">
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/60 mb-1">New Leads</p>
             <p className="text-3xl font-black">{leads.filter(l => l.status === 'new').length}</p>
          </div>
          <div className="gym-card p-6 bg-white dark:bg-gray-800 border-none shadow-xl">
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">In Trial</p>
-            <p className="text-3xl font-black text-[#005c5b] dark:text-[#01a2a1]">{leads.filter(l => l.status === 'trial').length}</p>
+            <p className="text-3xl font-black text-[#2563eb] dark:text-[#fbbf24]">{leads.filter(l => l.status === 'trial').length}</p>
          </div>
          <div className="gym-card p-6 bg-white dark:bg-gray-800 border-none shadow-xl">
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">Conversion</p>
@@ -142,25 +142,25 @@ const ManageEnquiry = () => {
       <div className="bg-white dark:bg-gray-800 rounded-3xl p-4 shadow-xl border-none space-y-4">
         <div className="flex flex-col md:flex-row gap-4">
            <div className="flex-1 relative group">
-             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#005c5b] transition-colors" />
+             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#2563eb] transition-colors" />
              <input
                type="text"
                placeholder="Search by lead name or contact number..."
                value={search}
                onChange={(e) => setSearch(e.target.value)}
-               className="w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl text-sm font-bold placeholder:text-gray-300 outline-none border-2 border-transparent focus:border-[#005c5b] dark:focus:border-[#01a2a1] transition-all dark:text-white"
+               className="w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl text-sm font-bold placeholder:text-gray-300 outline-none border-2 border-transparent focus:border-[#2563eb] dark:focus:border-[#fbbf24] transition-all dark:text-white"
              />
            </div>
            <div className="flex gap-2">
               <select 
                 value={filter.status}
                 onChange={(e) => setFilter({ ...filter, status: e.target.value })}
-                className="px-6 py-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl text-xs font-black uppercase outline-none border-2 border-transparent focus:border-[#005c5b] dark:text-gray-300 cursor-pointer"
+                className="px-6 py-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl text-xs font-black uppercase outline-none border-2 border-transparent focus:border-[#2563eb] dark:text-gray-300 cursor-pointer"
               >
                 <option value="">All Status</option>
                 {Object.keys(statusMap).map(s => <option key={s} value={s}>{statusMap[s].label}</option>)}
               </select>
-              <button className="p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl text-gray-400 hover:text-[#005c5b] transition-all border-none"><Filter className="w-5 h-5" /></button>
+              <button className="p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl text-gray-400 hover:text-[#2563eb] transition-all border-none"><Filter className="w-5 h-5" /></button>
            </div>
         </div>
       </div>
@@ -169,7 +169,7 @@ const ManageEnquiry = () => {
       <div className="space-y-4">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#005c5b]"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#2563eb]"></div>
           </div>
         ) : filteredLeads.length === 0 ? (
           <div className="text-center py-24 bg-white dark:bg-gray-800 rounded-[3rem] shadow-xl space-y-6">
@@ -206,7 +206,7 @@ const ManageEnquiry = () => {
                     <tr key={lead.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-[#005c5b] dark:text-[#01a2a1] font-black text-lg">
+                          <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-[#2563eb] dark:text-[#fbbf24] font-black text-lg">
                             {lead.name.charAt(0)}
                           </div>
                           <div>
@@ -243,7 +243,7 @@ const ManageEnquiry = () => {
                       <td className="px-6 py-4 text-center">
                         <Link 
                           to={`/leads/${lead.id}`}
-                          className="p-2 inline-flex bg-gray-100 hover:bg-[#005c5b] dark:bg-gray-700 dark:hover:bg-[#01a2a1] text-gray-500 hover:text-white dark:text-gray-300 rounded-xl transition-all"
+                          className="p-2 inline-flex bg-gray-100 hover:bg-[#2563eb] dark:bg-gray-700 dark:hover:bg-[#fbbf24] text-gray-500 hover:text-white dark:text-gray-300 rounded-xl transition-all"
                         >
                           <ChevronRight className="w-5 h-5" />
                         </Link>
@@ -260,7 +260,7 @@ const ManageEnquiry = () => {
       {/* FAB for mobile */}
       <button
         onClick={() => setShowModal(true)}
-        className="fixed bottom-24 right-8 w-16 h-16 bg-[#005c5b] hover:bg-[#004746] text-white rounded-3xl flex items-center justify-center shadow-2xl shadow-[#005c5b]/40 transition-all z-[60] group lg:hidden"
+        className="fixed bottom-24 right-8 w-16 h-16 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-3xl flex items-center justify-center shadow-2xl shadow-[#2563eb]/40 transition-all z-[60] group lg:hidden"
       >
         <Plus className="w-8 h-8 group-hover:rotate-90 transition-transform duration-300" />
       </button>

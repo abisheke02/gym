@@ -73,7 +73,7 @@ const Messaging = () => {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight flex items-center gap-3">
-          <MessageSquare className="w-7 h-7 text-[#005c5b]" />
+          <MessageSquare className="w-7 h-7 text-[#2563eb]" />
           Messaging Center
         </h1>
         <p className="text-sm text-gray-400 font-bold mt-1">Send WhatsApp messages to members</p>
@@ -115,13 +115,13 @@ const Messaging = () => {
           onClick={handleOpenHistory}
           className="w-full flex items-center justify-center gap-3 py-4 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 rounded-2xl text-gray-700 dark:text-white font-black text-xs uppercase tracking-widest transition-all shadow-sm"
         >
-          <Clock className="w-5 h-5 text-[#005c5b]" />
+          <Clock className="w-5 h-5 text-[#2563eb]" />
           View Message History
         </button>
 
         <button
           onClick={() => setShowBulkModal(true)}
-          className="w-full flex items-center justify-center gap-3 py-4 bg-[#005c5b] hover:bg-[#004746] rounded-2xl text-white font-black text-xs uppercase tracking-widest transition-all shadow-lg shadow-[#005c5b]/30"
+          className="w-full flex items-center justify-center gap-3 py-4 bg-[#2563eb] hover:bg-[#1d4ed8] rounded-2xl text-white font-black text-xs uppercase tracking-widest transition-all shadow-lg shadow-[#2563eb]/30"
         >
           <Send className="w-5 h-5" />
           Send Bulk WhatsApp
@@ -131,7 +131,7 @@ const Messaging = () => {
           onClick={() => toast.info('Auto-reminder settings are managed by the scheduler service')}
           className="w-full flex items-center justify-center gap-3 py-4 bg-white dark:bg-gray-800 hover:bg-gray-50 border border-gray-200 dark:border-gray-700 rounded-2xl text-gray-700 dark:text-white font-black text-xs uppercase tracking-widest transition-all shadow-sm"
         >
-          <Bell className="w-5 h-5 text-[#005c5b]" />
+          <Bell className="w-5 h-5 text-[#2563eb]" />
           Auto-Reminder Settings
         </button>
       </div>
@@ -155,7 +155,7 @@ const Messaging = () => {
                 <select
                   value={bulkMessage.target}
                   onChange={(e) => setBulkMessage({ ...bulkMessage, target: e.target.value })}
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                 >
                   {TARGET_OPTIONS.map((o) => (
                     <option key={o.value} value={o.value}>{o.label}</option>
@@ -171,7 +171,7 @@ const Messaging = () => {
                   rows={4}
                   maxLength={1000}
                   placeholder="Type your WhatsApp message..."
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-medium outline-none dark:text-white resize-none"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-medium outline-none dark:text-white resize-none"
                 />
                 <p className="text-[10px] text-gray-400 font-bold text-right mt-1">
                   {bulkMessage.message.length}/1000
@@ -188,7 +188,7 @@ const Messaging = () => {
                 <button
                   onClick={handleSendBulk}
                   disabled={sending}
-                  className="flex-1 py-3 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="flex-1 py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {sending ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   {sending ? 'Sending...' : 'Send'}
@@ -213,7 +213,7 @@ const Messaging = () => {
             <div className="overflow-y-auto flex-1">
               {historyLoading ? (
                 <div className="flex items-center justify-center py-12">
-                  <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#005c5b]" />
+                  <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#2563eb]" />
                 </div>
               ) : history.length === 0 ? (
                 <div className="text-center py-12">
@@ -226,8 +226,8 @@ const Messaging = () => {
                     <div key={msg.id} className="p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl">
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
-                          <Users className="w-3.5 h-3.5 text-[#005c5b]" />
-                          <span className="text-xs font-black text-[#005c5b] dark:text-[#01a2a1]">
+                          <Users className="w-3.5 h-3.5 text-[#2563eb]" />
+                          <span className="text-xs font-black text-[#2563eb] dark:text-[#fbbf24]">
                             {msg.member_name || msg.phone}
                           </span>
                         </div>

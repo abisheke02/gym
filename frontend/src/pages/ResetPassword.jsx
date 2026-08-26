@@ -37,7 +37,7 @@ const ResetPassword = () => {
       <div className="min-h-screen flex items-center justify-center bg-gray-900 p-4">
         <div className="text-center">
           <p className="text-red-400 font-bold mb-4">Invalid reset link — no token found.</p>
-          <button onClick={() => navigate('/login')} className="text-[#01a2a1] font-black text-sm uppercase tracking-widest">
+          <button onClick={() => navigate('/login')} className="text-[#fbbf24] font-black text-sm uppercase tracking-widest">
             Back to Login
           </button>
         </div>
@@ -58,7 +58,7 @@ const ResetPassword = () => {
               <p className="text-sm text-gray-400 font-bold">Your password has been reset successfully.</p>
               <button
                 onClick={() => navigate('/login')}
-                className="w-full py-3 bg-[#005c5b] hover:bg-[#004746] text-white rounded-2xl font-black text-xs uppercase tracking-widest mt-4"
+                className="w-full py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-2xl font-black text-xs uppercase tracking-widest mt-4"
               >
                 Go to Login
               </button>
@@ -66,8 +66,8 @@ const ResetPassword = () => {
           ) : (
             <>
               <div className="flex items-center gap-3 mb-8">
-                <div className="w-12 h-12 bg-[#005c5b]/20 rounded-2xl flex items-center justify-center">
-                  <Lock className="w-6 h-6 text-[#01a2a1]" />
+                <div className="w-12 h-12 bg-[#2563eb]/20 rounded-2xl flex items-center justify-center">
+                  <Lock className="w-6 h-6 text-[#fbbf24]" />
                 </div>
                 <div>
                   <h1 className="text-xl font-black text-white uppercase tracking-tight">Reset Password</h1>
@@ -85,7 +85,7 @@ const ResetPassword = () => {
                     required
                     minLength={6}
                     placeholder="Min. 6 characters"
-                    className="w-full px-4 py-3 pr-12 bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-medium outline-none text-white"
+                    className="w-full px-4 py-3 pr-12 bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-medium outline-none text-white"
                   />
                   <button
                     type="button"
@@ -104,14 +104,14 @@ const ResetPassword = () => {
                     onChange={(e) => setConfirm(e.target.value)}
                     required
                     placeholder="Repeat new password"
-                    className="w-full px-4 py-3 bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-medium outline-none text-white"
+                    className="w-full px-4 py-3 bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-medium outline-none text-white"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 bg-[#005c5b] hover:bg-[#004746] text-white rounded-2xl font-black text-sm uppercase tracking-widest mt-2 disabled:opacity-60 transition-all active:scale-[0.98]"
+                  className="w-full py-4 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-2xl font-black text-sm uppercase tracking-widest mt-2 disabled:opacity-60 transition-all active:scale-[0.98]"
                 >
                   {loading ? 'Resetting...' : 'Reset Password'}
                 </button>

@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 const PLAN_META = {
   monthly:     { color: 'border-gray-200 dark:border-gray-700', badge: null,          icon: Clock,   iconColor: 'text-gray-500' },
-  half_yearly: { color: 'border-[#005c5b]',                     badge: 'Popular',     icon: Zap,     iconColor: 'text-[#005c5b]' },
+  half_yearly: { color: 'border-[#2563eb]',                     badge: 'Popular',     icon: Zap,     iconColor: 'text-[#2563eb]' },
   yearly:      { color: 'border-amber-400',                     badge: 'Best Value',  icon: Star,    iconColor: 'text-amber-500' },
 };
 
@@ -82,7 +82,7 @@ const Subscriptions = () => {
           }
         },
         prefill: { name: 'Gym Owner' },
-        theme: { color: '#005c5b' },
+        theme: { color: '#2563eb' },
         modal: { ondismiss: () => setPaying(null) },
       };
 
@@ -103,7 +103,7 @@ const Subscriptions = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-48">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#005c5b]" />
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#2563eb]" />
       </div>
     );
   }
@@ -120,12 +120,12 @@ const Subscriptions = () => {
             Manage your IRONMAN FITNESS platform plan
           </p>
         </div>
-        <Shield className="w-8 h-8 text-[#005c5b] opacity-60" />
+        <Shield className="w-8 h-8 text-[#2563eb] opacity-60" />
       </div>
 
       {/* Current Subscription Banner */}
       {current ? (
-        <div className="bg-[#005c5b] text-white rounded-xl p-4 flex items-center justify-between">
+        <div className="bg-[#2563eb] text-white rounded-xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <CheckCircle className="w-6 h-6 text-white/80" />
             <div>
@@ -163,7 +163,7 @@ const Subscriptions = () => {
               className={`relative bg-white dark:bg-gray-800 rounded-xl border-2 ${meta.color} p-5 flex flex-col gap-3 shadow-sm`}
             >
               {meta.badge && (
-                <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] font-black uppercase tracking-widest bg-[#005c5b] text-white px-3 py-0.5 rounded-full">
+                <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] font-black uppercase tracking-widest bg-[#2563eb] text-white px-3 py-0.5 rounded-full">
                   {meta.badge}
                 </span>
               )}
@@ -191,7 +191,7 @@ const Subscriptions = () => {
               </div>
 
               {plan.savings && (
-                <span className="text-xs font-black text-[#005c5b] dark:text-[#01a2a1]">
+                <span className="text-xs font-black text-[#2563eb] dark:text-[#fbbf24]">
                   {plan.savings} — ₹{Math.round(plan.amount / plan.months)}/mo
                 </span>
               )}
@@ -215,7 +215,7 @@ const Subscriptions = () => {
                 className={`w-full py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${
                   isActive
                     ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
-                    : 'bg-[#005c5b] hover:bg-[#004746] text-white'
+                    : 'bg-[#2563eb] hover:bg-[#1d4ed8] text-white'
                 }`}
               >
                 {paying === planType ? 'Processing...' : isActive ? 'Active Plan' : `Subscribe — ₹${plan.amount.toLocaleString()}`}
@@ -229,7 +229,7 @@ const Subscriptions = () => {
       {history.length > 0 && (
         <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
           <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700 flex items-center gap-2">
-            <CreditCard className="w-4 h-4 text-[#005c5b]" />
+            <CreditCard className="w-4 h-4 text-[#2563eb]" />
             <h3 className="text-xs font-black text-gray-700 dark:text-gray-300 uppercase tracking-widest">
               Payment History
             </h3>
@@ -251,7 +251,7 @@ const Subscriptions = () => {
                     <td className="px-4 py-2.5 font-bold text-gray-900 dark:text-white capitalize">
                       {h.plan_type.replace('_', ' ')}
                     </td>
-                    <td className="px-4 py-2.5 font-black text-[#005c5b] dark:text-[#01a2a1]">
+                    <td className="px-4 py-2.5 font-black text-[#2563eb] dark:text-[#fbbf24]">
                       ₹{parseFloat(h.amount).toLocaleString()}
                     </td>
                     <td className="px-4 py-2.5 text-gray-500">

@@ -58,7 +58,7 @@ const ManageDevices = () => {
   return (
     <div className="space-y-6 animate-fadeIn min-h-screen dark:bg-[#0a0a0a]">
       {/* Header */}
-      <div className="bg-[#005c5b] text-white -mx-4 -mt-4 p-5 sticky top-0 z-20 shadow-xl">
+      <div className="bg-[#2563eb] text-white -mx-4 -mt-4 p-5 sticky top-0 z-20 shadow-xl">
         <div className="flex items-center gap-4">
           <button onClick={() => navigate(-1)} className="p-2 -ml-2 hover:bg-white/10 rounded-full transition-colors">
             <ChevronLeft className="w-6 h-6" />
@@ -77,8 +77,8 @@ const ManageDevices = () => {
             <div className="space-y-4 flex-1">
               {/* User info */}
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#005c5b]/10 dark:bg-[#005c5b]/20 flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-[#005c5b]" />
+                <div className="w-10 h-10 rounded-2xl bg-[#2563eb]/10 dark:bg-[#2563eb]/20 flex items-center justify-center">
+                  <Shield className="w-5 h-5 text-[#2563eb]" />
                 </div>
                 <div>
                   <p className="font-black text-gray-900 dark:text-white text-sm">{user?.full_name || user?.name || 'Unknown'}</p>

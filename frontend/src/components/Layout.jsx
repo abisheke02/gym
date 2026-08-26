@@ -104,25 +104,25 @@ const Layout = () => {
         />
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar — fixed navy shell, not theme-aware (matches ITPL Pipeline Manager spec) */}
       <aside className={`
-        fixed lg:static inset-y-0 left-0 z-[90] w-52 bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800
+        fixed lg:static inset-y-0 left-0 z-[90] w-52 bg-[#0f172a] border-r border-white/5
         transform transition-transform duration-300 ease-in-out overflow-y-auto shadow-2xl lg:shadow-none
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       `}>
-        {/* Sidebar Header */}
-        <div className="bg-[#005c5b] px-4 py-3 space-y-2">
+        {/* Sidebar Brand block */}
+        <div className="relative px-4 py-3.5 space-y-2 border-b border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-white text-sm font-black border border-white/20">
+              <div className="w-8 h-8 bg-[#2563eb]/20 rounded-lg flex items-center justify-center text-[#f59e0b] text-sm font-black border border-[#f59e0b]/30">
                 IF
               </div>
               <div className="text-white min-w-0">
-                <h2 className="text-sm font-black tracking-tight truncate">Ironman Fitness</h2>
-                <p className="text-[9px] opacity-70 font-black uppercase tracking-widest">{user?.role}</p>
+                <h2 className="text-sm font-black tracking-tight truncate font-display">Ironman Fitness</h2>
+                <p className="text-[9px] text-[#cbd5e1] font-black uppercase tracking-widest">{user?.role}</p>
               </div>
             </div>
-            <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-white/50 hover:text-white">
+            <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-[#cbd5e1] hover:text-white">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -140,12 +140,14 @@ const Layout = () => {
               </span>
             </div>
           )}
+          {/* accent underline */}
+          <div className="absolute bottom-0 left-0 w-10 h-[2px] bg-[#f59e0b]" />
         </div>
 
         <nav className="p-2 py-4 space-y-4">
           {menuSections.map((section, sidx) => (
             <div key={sidx} className="space-y-0.5">
-              <h3 className="px-3 pb-1 text-[9px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">
+              <h3 className="px-3 pb-1 text-[9px] font-black text-[#64748b] uppercase tracking-widest">
                 {section.title}
               </h3>
               {section.items.filter(item => !item.roles || item.roles.includes(user?.role)).map((item, iidx) => {
@@ -154,8 +156,8 @@ const Layout = () => {
                     <div key={iidx}>
                       <button
                         onClick={() => setBranchesExpanded(!branchesExpanded)}
-                        className={`flex items-center justify-between w-full px-3 py-2 rounded-lg transition-all group
-                          ${branchesExpanded ? 'bg-[#005c5b]/5 text-[#005c5b]' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800'}`}
+                        className={`flex items-center justify-between w-full px-3 py-2 rounded-[7px] transition-all group
+                          ${branchesExpanded ? 'bg-[#f59e0b]/10 text-[#f59e0b]' : 'text-[#cbd5e1] hover:bg-white/5'}`}
                       >
                         <div className="flex items-center gap-2.5">
                           <item.icon className="w-3.5 h-3.5" />
@@ -169,7 +171,7 @@ const Layout = () => {
                             <NavLink
                               key={branch.id}
                               to={`/dashboard?branch_id=${branch.id}`}
-                              className="block py-1.5 text-[11px] font-medium text-gray-400 hover:text-[#005c5b] transition-colors truncate"
+                              className="block py-1.5 text-[11px] font-medium text-[#94a3b8] hover:text-[#f59e0b] transition-colors truncate"
                             >
                               {branch.name}
                             </NavLink>
@@ -185,10 +187,10 @@ const Layout = () => {
                     to={item.path}
                     onClick={() => setSidebarOpen(false)}
                     className={({ isActive }) => `
-                      flex items-center justify-between px-3 py-2 rounded-lg transition-all group
+                      flex items-center justify-between px-3 py-2 rounded-[7px] transition-all group border-l-2
                       ${isActive
-                        ? 'bg-[#005c5b]/10 text-[#005c5b] dark:bg-[#005c5b]/20 dark:text-[#01a2a1]'
-                        : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white'}
+                        ? 'bg-[#f59e0b]/10 text-[#f59e0b] border-[#f59e0b]'
+                        : 'text-[#cbd5e1] border-transparent hover:bg-white/5 hover:text-white'}
                     `}
                   >
                     <div className="flex items-center gap-2.5">
@@ -205,10 +207,10 @@ const Layout = () => {
           ))}
 
           {/* Logout */}
-          <div className="pt-3 border-t border-gray-100 dark:border-gray-800">
+          <div className="pt-3 border-t border-white/10">
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2.5 px-3 py-2 w-full text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-all font-black text-[12px] group"
+              className="flex items-center gap-2.5 px-3 py-2 w-full text-red-400 hover:bg-red-500/10 rounded-[7px] transition-all font-black text-[12px] group"
             >
               <LogOut className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
               <span>Logout</span>
@@ -220,11 +222,11 @@ const Layout = () => {
       {/* Main content */}
       <div className="flex-1 flex flex-col h-full bg-gray-50 dark:bg-[#0a0a0a] overflow-hidden">
         {!sidebarOpen && (
-          <header className="lg:hidden bg-[#005c5b] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-lg">
+          <header className="lg:hidden bg-[#0f172a] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-lg">
             <button onClick={() => setSidebarOpen(true)} className="p-1.5 rounded-lg hover:bg-white/10">
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="text-sm font-black tracking-tight">IRONMAN FITNESS</h1>
+            <h1 className="text-sm font-black tracking-tight font-display">IRONMAN FITNESS</h1>
             <div className="w-8" />
           </header>
         )}
@@ -240,8 +242,8 @@ const Layout = () => {
         <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 flex items-center justify-around py-3 px-4 shadow-2xl z-[70] backdrop-blur-md bg-opacity-90 dark:bg-opacity-90">
           <NavLink to="/members">
             {({ isActive }) => (
-              <div className={`flex flex-col items-center gap-1 transition-all ${isActive ? 'text-[#005c5b] dark:text-[#01a2a1] scale-110' : 'text-gray-400'}`}>
-                <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#005c5b]/10 text-[#005c5b] dark:bg-[#005c5b]/20 dark:text-[#01a2a1]' : 'text-gray-400'}`}>
+              <div className={`flex flex-col items-center gap-1 transition-all ${isActive ? 'text-[#2563eb] dark:text-[#f59e0b] scale-110' : 'text-gray-400'}`}>
+                <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#2563eb]/10 text-[#2563eb] dark:bg-[#f59e0b]/15 dark:text-[#f59e0b]' : 'text-gray-400'}`}>
                   <Users className="w-6 h-6" />
                 </div>
                 <span className="text-[10px] font-black uppercase tracking-tighter">Members</span>
@@ -251,8 +253,8 @@ const Layout = () => {
           
           <NavLink to="/dashboard">
             {({ isActive }) => (
-              <div className={`flex flex-col items-center gap-1 transition-all ${isActive ? 'text-[#005c5b] dark:text-[#01a2a1] scale-110' : 'text-gray-400'}`}>
-                <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#005c5b]/10 text-[#005c5b] dark:bg-[#005c5b]/20 dark:text-[#01a2a1]' : 'text-gray-400'}`}>
+              <div className={`flex flex-col items-center gap-1 transition-all ${isActive ? 'text-[#2563eb] dark:text-[#f59e0b] scale-110' : 'text-gray-400'}`}>
+                <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#2563eb]/10 text-[#2563eb] dark:bg-[#f59e0b]/15 dark:text-[#f59e0b]' : 'text-gray-400'}`}>
                   <PieChart className="w-6 h-6" />
                 </div>
                 <span className="text-[10px] font-black uppercase tracking-tighter">Dash</span>
@@ -262,8 +264,8 @@ const Layout = () => {
 
           <NavLink to="/reports">
             {({ isActive }) => (
-              <div className={`flex flex-col items-center gap-1 transition-all ${isActive ? 'text-[#005c5b] dark:text-[#01a2a1] scale-110' : 'text-gray-400'}`}>
-                <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#005c5b]/10 text-[#005c5b] dark:bg-[#005c5b]/20 dark:text-[#01a2a1]' : 'text-gray-400'}`}>
+              <div className={`flex flex-col items-center gap-1 transition-all ${isActive ? 'text-[#2563eb] dark:text-[#f59e0b] scale-110' : 'text-gray-400'}`}>
+                <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#2563eb]/10 text-[#2563eb] dark:bg-[#f59e0b]/15 dark:text-[#f59e0b]' : 'text-gray-400'}`}>
                    <FileText className="w-6 h-6" />
                 </div>
                 <span className="text-[10px] font-black uppercase tracking-tighter">Reports</span>
@@ -273,8 +275,8 @@ const Layout = () => {
 
           <NavLink to="/gym">
             {({ isActive }) => (
-              <div className={`flex flex-col items-center gap-1 transition-all ${isActive ? 'text-[#005c5b] dark:text-[#01a2a1] scale-110' : 'text-gray-400'}`}>
-                <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#005c5b]/10 text-[#005c5b] dark:bg-[#005c5b]/20 dark:text-[#01a2a1]' : 'text-gray-400'}`}>
+              <div className={`flex flex-col items-center gap-1 transition-all ${isActive ? 'text-[#2563eb] dark:text-[#f59e0b] scale-110' : 'text-gray-400'}`}>
+                <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#2563eb]/10 text-[#2563eb] dark:bg-[#f59e0b]/15 dark:text-[#f59e0b]' : 'text-gray-400'}`}>
                    <Building2 className="w-6 h-6" />
                 </div>
                 <span className="text-[10px] font-black uppercase tracking-tighter">Gym</span>

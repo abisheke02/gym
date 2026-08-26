@@ -138,7 +138,7 @@ const MemberDetail = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#005c5b]" />
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#2563eb]" />
       </div>
     );
   }
@@ -147,7 +147,7 @@ const MemberDetail = () => {
     return (
       <div className="text-center py-12">
         <p className="text-gray-400">Member not found</p>
-        <Link to="/members" className="text-[#005c5b] mt-2 inline-block font-bold">← Back to Members</Link>
+        <Link to="/members" className="text-[#2563eb] mt-2 inline-block font-bold">← Back to Members</Link>
       </div>
     );
   }
@@ -182,7 +182,7 @@ const MemberDetail = () => {
               {member.status}
             </span>
             {member.membership_id && (
-              <span className="text-xs font-black text-[#005c5b] uppercase tracking-widest">
+              <span className="text-xs font-black text-[#2563eb] uppercase tracking-widest">
                 #{member.membership_id}
               </span>
             )}
@@ -191,12 +191,12 @@ const MemberDetail = () => {
         </div>
         <div className="flex gap-2 shrink-0">
           <button onClick={handleCheckIn}
-            className="flex items-center gap-1.5 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-black text-gray-700 dark:text-gray-300 hover:border-[#005c5b] transition-all">
+            className="flex items-center gap-1.5 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-black text-gray-700 dark:text-gray-300 hover:border-[#2563eb] transition-all">
             <CheckCircle className="w-4 h-4" /> Check In
           </button>
           {['active','expired'].includes(member.status) && (
             <button onClick={() => setShowRenewModal(true)}
-              className="flex items-center gap-1.5 px-4 py-2 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl text-sm font-black shadow-lg">
+              className="flex items-center gap-1.5 px-4 py-2 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl text-sm font-black shadow-lg">
               <RefreshCw className="w-4 h-4" /> Renew
             </button>
           )}
@@ -209,7 +209,7 @@ const MemberDetail = () => {
           <button key={t.id} onClick={() => setActiveTab(t.id)}
             className={`flex-1 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
               activeTab === t.id
-                ? 'bg-white dark:bg-gray-700 text-[#005c5b] dark:text-[#01a2a1] shadow-sm'
+                ? 'bg-white dark:bg-gray-700 text-[#2563eb] dark:text-[#fbbf24] shadow-sm'
                 : 'text-gray-400 hover:text-gray-600'
             }`}>
             {t.label}
@@ -252,7 +252,7 @@ const MemberDetail = () => {
                 </div>
                 <div>
                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Price</p>
-                  <p className="text-xl font-black text-[#005c5b] dark:text-[#01a2a1]">₹{(member.plan_price || 0).toLocaleString()}</p>
+                  <p className="text-xl font-black text-[#2563eb] dark:text-[#fbbf24]">₹{(member.plan_price || 0).toLocaleString()}</p>
                 </div>
                 <div>
                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Start Date</p>
@@ -278,13 +278,13 @@ const MemberDetail = () => {
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-xs font-black uppercase tracking-widest text-gray-400">Personal Training</h3>
                   <button onClick={() => setActiveTab('pt')}
-                    className="text-xs font-black text-[#005c5b] uppercase tracking-widest hover:underline">
+                    className="text-xs font-black text-[#2563eb] uppercase tracking-widest hover:underline">
                     View All →
                   </button>
                 </div>
                 <div className="flex items-center gap-6 mb-4">
                   <div className="text-center">
-                    <p className="text-3xl font-black text-[#005c5b]">{ptSummary.pt_sessions_completed}</p>
+                    <p className="text-3xl font-black text-[#2563eb]">{ptSummary.pt_sessions_completed}</p>
                     <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-0.5">Done</p>
                   </div>
                   <div className="text-center">
@@ -294,20 +294,20 @@ const MemberDetail = () => {
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-xs font-black text-gray-400">Progress</span>
-                      <span className="text-xs font-black text-[#005c5b]">{ptProgress}%</span>
+                      <span className="text-xs font-black text-[#2563eb]">{ptProgress}%</span>
                     </div>
                     <div className="h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#005c5b] rounded-full transition-all duration-500"
+                        className="h-full bg-[#2563eb] rounded-full transition-all duration-500"
                         style={{ width: `${ptProgress}%` }}
                       />
                     </div>
                   </div>
                 </div>
                 {member.trainer_name && (
-                  <div className="flex items-center gap-2 p-3 bg-[#005c5b]/5 rounded-xl border border-[#005c5b]/10">
-                    <User className="w-4 h-4 text-[#005c5b]" />
-                    <span className="text-xs font-black text-[#005c5b]">Trainer: {member.trainer_name}</span>
+                  <div className="flex items-center gap-2 p-3 bg-[#2563eb]/5 rounded-xl border border-[#2563eb]/10">
+                    <User className="w-4 h-4 text-[#2563eb]" />
+                    <span className="text-xs font-black text-[#2563eb]">Trainer: {member.trainer_name}</span>
                   </div>
                 )}
               </div>
@@ -391,15 +391,15 @@ const MemberDetail = () => {
               {ptSummary.pt_sessions_total > 0 && (
                 <div className="flex items-center gap-3 mt-2">
                   <div className="flex-1 h-2.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden" style={{ width: 200 }}>
-                    <div className="h-full bg-[#005c5b] rounded-full" style={{ width: `${ptProgress}%` }} />
+                    <div className="h-full bg-[#2563eb] rounded-full" style={{ width: `${ptProgress}%` }} />
                   </div>
-                  <span className="text-xs font-black text-[#005c5b]">{ptProgress}%</span>
+                  <span className="text-xs font-black text-[#2563eb]">{ptProgress}%</span>
                 </div>
               )}
             </div>
             <button
               onClick={() => setShowPtModal(true)}
-              className="flex items-center gap-2 px-4 py-2.5 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg"
+              className="flex items-center gap-2 px-4 py-2.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg"
             >
               <Plus className="w-4 h-4" /> Log Session
             </button>
@@ -408,7 +408,7 @@ const MemberDetail = () => {
           {/* Sessions list */}
           {ptLoading ? (
             <div className="flex items-center justify-center py-12">
-              <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#005c5b]" />
+              <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#2563eb]" />
             </div>
           ) : sessions.length === 0 ? (
             <div className="bg-white dark:bg-gray-800 rounded-2xl p-12 text-center shadow-sm border border-gray-100 dark:border-gray-700">
@@ -421,7 +421,7 @@ const MemberDetail = () => {
               <div className="divide-y divide-gray-100 dark:divide-gray-700">
                 {sessions.map((s, i) => (
                   <div key={s.id} className="flex items-center gap-4 px-5 py-3.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#005c5b]/10 flex items-center justify-center text-[#005c5b] font-black text-xs shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-[#2563eb]/10 flex items-center justify-center text-[#2563eb] font-black text-xs shrink-0">
                       {sessions.length - i}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -477,7 +477,7 @@ const MemberDetail = () => {
                   value={ptForm.session_date}
                   onChange={(e) => setPtForm({ ...ptForm, session_date: e.target.value })}
                   max={new Date().toISOString().split('T')[0]}
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                 />
               </div>
               <div>
@@ -485,7 +485,7 @@ const MemberDetail = () => {
                 <select
                   value={ptForm.trainer_id}
                   onChange={(e) => setPtForm({ ...ptForm, trainer_id: e.target.value })}
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                 >
                   <option value="">No trainer / Self</option>
                   {trainers.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
@@ -499,7 +499,7 @@ const MemberDetail = () => {
                   max="240"
                   value={ptForm.duration_minutes}
                   onChange={(e) => setPtForm({ ...ptForm, duration_minutes: parseInt(e.target.value) })}
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white"
                 />
               </div>
               <div>
@@ -509,14 +509,14 @@ const MemberDetail = () => {
                   onChange={(e) => setPtForm({ ...ptForm, notes: e.target.value })}
                   rows={2}
                   placeholder="e.g. Chest & triceps, good form..."
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white resize-none"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white resize-none"
                 />
               </div>
               <div className="flex gap-3 pt-1">
                 <button type="button" onClick={() => setShowPtModal(false)} className="flex-1 py-3 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-xl font-black text-xs uppercase tracking-widest">
                   Cancel
                 </button>
-                <button type="submit" disabled={savingPt} className="flex-1 py-3 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-60">
+                <button type="submit" disabled={savingPt} className="flex-1 py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-60">
                   {savingPt ? 'Saving...' : 'Log Session'}
                 </button>
               </div>
@@ -536,7 +536,7 @@ const MemberDetail = () => {
             <form onSubmit={handleRenew} className="space-y-4">
               <div>
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Plan *</label>
-                <select name="plan_id" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white">
+                <select name="plan_id" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white">
                   <option value="">Select plan</option>
                   {plans.map(p => <option key={p.id} value={p.id}>{p.name} — ₹{p.price}</option>)}
                 </select>
@@ -545,11 +545,11 @@ const MemberDetail = () => {
                 <div>
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Amount *</label>
                   <input name="amount" type="number" min="1" required placeholder="₹"
-                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white" />
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white" />
                 </div>
                 <div>
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Mode *</label>
-                  <select name="payment_mode" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#005c5b] rounded-xl text-sm font-bold outline-none dark:text-white">
+                  <select name="payment_mode" required className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-2 border-transparent focus:border-[#2563eb] rounded-xl text-sm font-bold outline-none dark:text-white">
                     <option value="cash">Cash</option>
                     <option value="upi">UPI</option>
                     <option value="card">Card</option>
@@ -559,7 +559,7 @@ const MemberDetail = () => {
               </div>
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setShowRenewModal(false)} className="flex-1 py-3 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-xl font-black text-xs uppercase tracking-widest">Cancel</button>
-                <button type="submit" className="flex-1 py-3 bg-[#005c5b] hover:bg-[#004746] text-white rounded-xl font-black text-xs uppercase tracking-widest">Renew</button>
+                <button type="submit" className="flex-1 py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl font-black text-xs uppercase tracking-widest">Renew</button>
               </div>
             </form>
           </div>

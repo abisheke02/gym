@@ -70,7 +70,7 @@ const Reports = () => {
   return (
     <div className="space-y-6 animate-fadeIn pb-24 dark:bg-[#0a0a0a]">
       {/* Header */}
-      <div className="bg-[#005c5b] text-white -mx-4 -mt-4 p-4 sticky top-0 z-20 shadow-lg">
+      <div className="bg-[#2563eb] text-white -mx-4 -mt-4 p-4 sticky top-0 z-20 shadow-lg">
         <div className="flex items-center justify-between mb-4">
            <h1 className="text-xl font-black uppercase tracking-tight ml-1">Reports Center</h1>
            <div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl border border-white/20">
@@ -98,7 +98,7 @@ const Reports = () => {
 
       {loading ? (
         <div className="flex items-center justify-center h-64">
-           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#005c5b]"></div>
+           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#2563eb]"></div>
         </div>
       ) : activeTab === 'trends' ? (
         <div className="space-y-8 px-2 max-w-4xl mx-auto">
@@ -108,7 +108,7 @@ const Reports = () => {
                  <button 
                    key={period}
                    onClick={() => setTrendTab(period)}
-                   className={`flex-1 py-3 text-xs font-black uppercase tracking-tighter rounded-xl transition-all ${trendTab === period ? 'bg-white dark:bg-gray-700 text-[#005c5b] dark:text-[#01a2a1] shadow-xl' : 'text-gray-500'}`}
+                   className={`flex-1 py-3 text-xs font-black uppercase tracking-tighter rounded-xl transition-all ${trendTab === period ? 'bg-white dark:bg-gray-700 text-[#2563eb] dark:text-[#fbbf24] shadow-xl' : 'text-gray-500'}`}
                  >
                     {period}
                  </button>
@@ -133,8 +133,8 @@ const Reports = () => {
                     <AreaChart data={trendData}>
                        <defs>
                           <linearGradient id="colorPay" x1="0" y1="0" x2="0" y2="1">
-                             <stop offset="5%" stopColor="#005c5b" stopOpacity={0.3}/>
-                             <stop offset="95%" stopColor="#005c5b" stopOpacity={0}/>
+                             <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3}/>
+                             <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
                           </linearGradient>
                        </defs>
                        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 'bold', fill: '#94a3b8'}} />
@@ -143,7 +143,7 @@ const Reports = () => {
                         contentStyle={{borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)', fontWeight: 'bold'}} 
                         labelStyle={{color: '#64748b'}}
                        />
-                       <Area type="monotone" dataKey="revenue" stroke="#005c5b" strokeWidth={4} fillOpacity={1} fill="url(#colorPay)" title="Revenue" />
+                       <Area type="monotone" dataKey="revenue" stroke="#2563eb" strokeWidth={4} fillOpacity={1} fill="url(#colorPay)" title="Revenue" />
                     </AreaChart>
                  </ResponsiveContainer>
               </div>
@@ -179,13 +179,13 @@ const Reports = () => {
           {/* Date Filters */}
           <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 shadow-xl border-none space-y-4">
             <div className="flex items-center gap-2 mb-2">
-               <Filter className="w-4 h-4 text-[#005c5b]" />
+               <Filter className="w-4 h-4 text-[#2563eb]" />
                <h4 className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Filter by Date</h4>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-3 bg-gray-50 dark:bg-gray-900/50 rounded-2xl px-4 py-3 border border-gray-100 dark:border-gray-700">
-                  <Calendar className="w-5 h-5 text-[#005c5b]" />
+                  <Calendar className="w-5 h-5 text-[#2563eb]" />
                   <input 
                     type="date" 
                     value={dateFilter.start}
@@ -196,7 +196,7 @@ const Reports = () => {
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-3 bg-gray-50 dark:bg-gray-900/50 rounded-2xl px-4 py-3 border border-gray-100 dark:border-gray-700">
-                  <Calendar className="w-5 h-5 text-[#005c5b]" />
+                  <Calendar className="w-5 h-5 text-[#2563eb]" />
                   <input 
                     type="date" 
                     value={dateFilter.end}
@@ -208,7 +208,7 @@ const Reports = () => {
             </div>
 
             <div className="flex gap-4 pt-2">
-               <button onClick={fetchReportData} className="flex-1 py-4 bg-[#005c5b] text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-[#005c5b]/20 hover:scale-[1.02] active:scale-95 transition-all">Apply Filter</button>
+               <button onClick={fetchReportData} className="flex-1 py-4 bg-[#2563eb] text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-[#2563eb]/20 hover:scale-[1.02] active:scale-95 transition-all">Apply Filter</button>
                <button onClick={() => setDateFilter({start: '', end: ''})} className="px-8 py-4 bg-gray-50 dark:bg-gray-700 text-gray-400 dark:text-gray-300 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-gray-100 dark:hover:bg-gray-600 transition-all">Reset</button>
             </div>
           </div>
@@ -217,7 +217,7 @@ const Reports = () => {
 
           {/* Collection Cards */}
           <div className="space-y-4 px-2">
-             <h3 className="text-center font-black text-[#005c5b] uppercase tracking-[0.3em] text-xs mb-6">Report Summary</h3>
+             <h3 className="text-center font-black text-[#2563eb] uppercase tracking-[0.3em] text-xs mb-6">Report Summary</h3>
              
              <div className="grid gap-4">
                 {summaryData.map((data, idx) => (
